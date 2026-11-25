@@ -34,7 +34,7 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
 <template>
   <div class="flex flex-col gap-8">
     <!-- Cabecera: cliente y condiciones + métricas -->
-    <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <section class="relative overflow-hidden rounded-card bg-white p-6 shadow-xs lg:col-span-5" aria-label="Datos de la compra">
         <span class="pointer-events-none absolute inset-y-0 left-5 w-0.5 bg-error/25" aria-hidden="true" />
         <div class="pl-6">
@@ -78,13 +78,13 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
                 <p class="text-caption font-semibold text-on-surface">Capital luego de capitalizar (saldo base)</p>
                 <p class="text-caption text-on-surface-variant">Capital inicial {{ m(compra.monto_total) }} + interés compensatorio de los días de gracia</p>
               </div>
-              <p class="text-body-lg font-bold text-primary">{{ m(compra.monto_capitalizado) }}</p>
+              <p class="whitespace-nowrap text-body-lg font-bold text-primary">{{ m(compra.monto_capitalizado) }}</p>
             </div>
           </dl>
         </div>
       </section>
 
-      <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
         <div class="rounded-card bg-white p-4 shadow-xs">
           <span class="flex size-8 items-center justify-center rounded-control bg-surface-container"><img :src="iconoCuota" alt="" width="11.25" height="12.5" /></span>
           <p class="mt-3 text-label font-bold uppercase text-on-surface-variant">{{ tituloCuota }}</p>
@@ -118,7 +118,7 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
       <h2 id="titulo-amortizacion" class="flex items-center gap-2 px-6 py-4 text-body-lg font-semibold text-on-surface">
         <img :src="iconoTabla" alt="" width="16" height="16" /> Tabla Contable de Amortización
       </h2>
-      <div class="overflow-x-auto bg-white">
+      <div class="relative overflow-x-auto bg-white">
         <table class="w-full min-w-[760px] border-collapse text-body">
           <caption class="sr-only">Cronograma de pagos</caption>
           <thead class="bg-surface-container text-label font-semibold uppercase text-on-surface-variant">

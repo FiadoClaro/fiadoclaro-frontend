@@ -186,7 +186,7 @@ async function registrar() {
     </section>
 
     <!-- Formulario de pago -->
-    <div v-else class="mt-6 grid gap-6 lg:grid-cols-12">
+    <div v-else class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
       <div class="flex flex-col gap-6 lg:col-span-7">
         <!-- Titular -->
         <section class="flex items-center gap-3 rounded-card border-l-4 border-primary bg-white p-4 shadow-xs" aria-label="Titular del fiado">
@@ -224,7 +224,7 @@ async function registrar() {
                 <p class="text-caption text-on-surface-variant">Suma de capital, compensatorios y moratorio</p>
               </div>
             </div>
-            <p class="text-display font-bold text-primary underline decoration-double underline-offset-8">{{ m(cotizacion.total_exigible) }}</p>
+            <p class="whitespace-nowrap text-headline font-bold text-primary underline decoration-double underline-offset-8 sm:text-display">{{ m(cotizacion.total_exigible) }}</p>
           </div>
         </section>
 
@@ -235,8 +235,8 @@ async function registrar() {
             <img :src="iconoLista" alt="" width="16" height="16" /> Imputación Legal y Contable del Abono
             <HelpTip campo="Imputación" texto="Orden en que se aplica el pago (prelación): primero la mora, luego el interés compensatorio por atraso, después el interés compensatorio pactado y al final el capital." />
           </h2>
-          <div class="mt-4 overflow-x-auto pl-4">
-            <table class="w-full min-w-[520px] text-body">
+          <div class="relative mt-4 overflow-x-auto pl-4">
+            <table class="w-full min-w-[460px] text-body">
               <caption class="sr-only">Imputación del pago por prelación</caption>
               <thead class="bg-surface-container text-label font-semibold uppercase text-on-surface-variant">
                 <tr>

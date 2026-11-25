@@ -31,7 +31,7 @@ export const esquemaCondicion = z
       .refine((v) => /^\d+(\.\d{0,2})?$/.test(v) && /[1-9]/.test(v), 'El límite de crédito debe ser mayor que 0 (máximo 2 decimales)'),
     max_meses: z.number({ invalid_type_error: 'Elige el máximo de meses' }).int().min(1).max(36),
     dia_corte: z.number({ invalid_type_error: 'Indica el día de corte (1 a 28)' }).int().min(1, 'El día debe estar entre 1 y 28').max(28, 'El día debe estar entre 1 y 28'),
-    hora_corte: z.string().regex(/^\d{2}:\d{2}/, 'Indica la hora de corte'),
+    hora_corte: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d/, 'Indica la hora de corte en formato 24 h, por ejemplo 18:00'),
     dia_pago: z.number({ invalid_type_error: 'Indica el día de pago (1 a 28)' }).int().min(1, 'El día debe estar entre 1 y 28').max(28, 'El día debe estar entre 1 y 28'),
   })
   .refine((c) => c.dia_corte !== c.dia_pago, { path: ['dia_pago'], message: 'El día de pago debe ser distinto al día de corte' })

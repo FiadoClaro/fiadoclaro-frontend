@@ -459,6 +459,8 @@ export interface PerfilUpdate {
   nombre?: string | null
   telefono?: string | null
   correo?: string | null
+  /** Enlace http(s) a la foto de perfil; null la quita */
+  foto_url?: string | null
 }
 
 /** Todo lo que muestra la pantalla 'Mi estado de cuenta' del vecino, ya calculado. */
@@ -707,6 +709,7 @@ export interface UsuarioOut {
   tienda_id: number | null
   telefono?: string | null
   correo?: string | null
+  foto_url?: string | null
   activo: boolean
   ultimo_acceso?: IsoDateTime | null
 }

@@ -5,7 +5,7 @@
  *   /admin/...   ADMIN_SISTEMA → AdminLayout
  *   /tienda/...  ADMIN_TIENDA  → StoreLayout
  *   /portal/...  CLIENTE       → CustomerLayout
- * Las páginas que se construyen en fases siguientes usan PlaceholderView por ahora.
+ * La raíz "/" solo redirige (con sesión, al inicio del rol; sin sesión, al login).
  *
  * meta de cada ruta:
  *   publico  → se ve sin sesión (login)
@@ -54,8 +54,8 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/admin/StoreFormView.vue'),
         meta: { titulo: 'Editar Tienda' },
       },
-      { path: 'perfil', name: 'admin-perfil', component: Placeholder, meta: { titulo: 'Mi perfil', fase: 9 } },
-      { path: 'perfil/contrasena', name: 'admin-contrasena', component: Placeholder, meta: { titulo: 'Cambiar contraseña', fase: 9 } },
+      { path: 'perfil', name: 'admin-perfil', component: () => import('@/views/account/ProfileView.vue'), meta: { titulo: 'Mi perfil' } },
+      { path: 'perfil/contrasena', name: 'admin-contrasena', component: () => import('@/views/account/ChangePasswordView.vue'), meta: { titulo: 'Cambiar contraseña' } },
     ],
   },
 
@@ -95,9 +95,9 @@ const routes: RouteRecordRaw[] = [
       { path: 'pagos/nuevo', name: 'tienda-pago-nuevo', component: () => import('@/views/store/PaymentNewView.vue'), meta: { titulo: 'Registrar pago' } },
       { path: 'listados', name: 'tienda-listados', component: () => import('@/views/store/StatementListView.vue'), meta: { titulo: 'Listado de pago' } },
       { path: 'listados/:id(\\d+)', name: 'tienda-listado', component: () => import('@/views/store/StatementDetailView.vue'), meta: { titulo: 'Listado de pago' } },
-      { path: 'mi-tienda', name: 'tienda-mi-tienda', component: Placeholder, meta: { titulo: 'Mi tienda', seccion: 'Mi cuenta', fase: 9 } },
-      { path: 'perfil', name: 'tienda-perfil', component: Placeholder, meta: { titulo: 'Mi perfil', seccion: 'Mi cuenta', fase: 9 } },
-      { path: 'perfil/contrasena', name: 'tienda-contrasena', component: Placeholder, meta: { titulo: 'Cambiar contraseña', seccion: 'Mi cuenta', fase: 9 } },
+      { path: 'mi-tienda', name: 'tienda-mi-tienda', component: () => import('@/views/store/MyStoreView.vue'), meta: { titulo: 'Mi tienda', seccion: 'Mi cuenta' } },
+      { path: 'perfil', name: 'tienda-perfil', component: () => import('@/views/account/ProfileView.vue'), meta: { titulo: 'Mi perfil', seccion: 'Mi cuenta' } },
+      { path: 'perfil/contrasena', name: 'tienda-contrasena', component: () => import('@/views/account/ChangePasswordView.vue'), meta: { titulo: 'Cambiar contraseña', seccion: 'Mi cuenta' } },
     ],
   },
 
@@ -107,13 +107,13 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/layouts/CustomerLayout.vue'),
     meta: { rol: 'CLIENTE' },
     children: [
-      { path: '', name: 'portal', component: Placeholder, meta: { titulo: 'Mi estado de cuenta', fase: 9 } },
-      { path: 'compras', name: 'portal-compras', component: Placeholder, meta: { titulo: 'Mis compras', fase: 9 } },
-      { path: 'compras/:id', name: 'portal-compra', component: Placeholder, meta: { titulo: 'Cronograma de Pagos', fase: 9 } },
-      { path: 'listados', name: 'portal-listados', component: Placeholder, meta: { titulo: 'Mis listados de pago', fase: 9 } },
-      { path: 'listados/:id', name: 'portal-listado', component: Placeholder, meta: { titulo: 'Listado de pago', fase: 9 } },
-      { path: 'perfil', name: 'portal-perfil', component: Placeholder, meta: { titulo: 'Mi perfil', fase: 9 } },
-      { path: 'perfil/contrasena', name: 'portal-contrasena', component: Placeholder, meta: { titulo: 'Cambiar contraseña', fase: 9 } },
+      { path: '', name: 'portal', component: () => import('@/views/customer/PortalHomeView.vue'), meta: { titulo: 'Mi estado de cuenta' } },
+      { path: 'compras', name: 'portal-compras', component: () => import('@/views/customer/PortalPurchasesView.vue'), meta: { titulo: 'Mis compras' } },
+      { path: 'compras/:id(\d+)', name: 'portal-compra', component: () => import('@/views/customer/PortalPurchaseView.vue'), meta: { titulo: 'Cronograma de Pagos' } },
+      { path: 'listados', name: 'portal-listados', component: () => import('@/views/customer/PortalStatementsView.vue'), meta: { titulo: 'Mis listados de pago' } },
+      { path: 'listados/:id(\d+)', name: 'portal-listado', component: () => import('@/views/customer/PortalStatementView.vue'), meta: { titulo: 'Listado de pago' } },
+      { path: 'perfil', name: 'portal-perfil', component: () => import('@/views/account/ProfileView.vue'), meta: { titulo: 'Mi perfil' } },
+      { path: 'perfil/contrasena', name: 'portal-contrasena', component: () => import('@/views/account/ChangePasswordView.vue'), meta: { titulo: 'Cambiar contraseña' } },
     ],
   },
 

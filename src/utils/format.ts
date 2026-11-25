@@ -74,7 +74,8 @@ export function formatMoney(valor: string | null | undefined, moneda: Moneda | s
   const simbolo = SIMBOLO[moneda as Moneda] ?? moneda
   const negativo = texto.startsWith('-')
   const cuerpo = separarMiles(negativo ? texto.slice(1) : texto)
-  return `${negativo ? '-' : ''}${simbolo} ${cuerpo}`
+  // Espacio que no se corta (U+00A0): el símbolo nunca queda en una línea y el número en otra.
+  return `${negativo ? '-' : ''}${simbolo} ${cuerpo}`
 }
 
 /**
@@ -84,7 +85,7 @@ export function formatMoney(valor: string | null | undefined, moneda: Moneda | s
 export function formatRate(valor: string | null | undefined, decimales = 2): string {
   const texto = valor == null ? null : redondearTexto(valor, decimales)
   if (texto === null) return SIN_VALOR
-  return `${separarMiles(texto)} %`
+  return `${separarMiles(texto)} %`
 }
 
 // ---------------------------------------------------------------------------

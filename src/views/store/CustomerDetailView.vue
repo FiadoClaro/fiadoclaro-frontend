@@ -118,7 +118,7 @@ async function confirmar() {
         </div>
       </div>
 
-      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+      <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <!-- Resumen de crédito -->
         <section class="rounded-card bg-white p-6 shadow-xs lg:col-span-1" aria-labelledby="titulo-credito">
           <h2 id="titulo-credito" class="text-title font-semibold">Línea de crédito</h2>
@@ -143,7 +143,7 @@ async function confirmar() {
             <h2 id="titulo-condiciones" class="text-title font-semibold">Condiciones del crédito</h2>
             <p class="text-caption text-on-surface-variant">Equivalencias calculadas por el sistema (año 360 / mes 30)</p>
           </div>
-          <div class="mt-4 grid gap-3 md:grid-cols-2">
+          <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
             <TasaResumen titulo="Tasa compensatoria" :tasa="cliente.condicion.tasa" />
             <TasaResumen titulo="Tasa moratoria" :tasa="cliente.condicion.tasa_mora" />
           </div>
@@ -158,7 +158,7 @@ async function confirmar() {
         <!-- Datos y acceso -->
         <section class="rounded-card bg-white p-6 shadow-xs lg:col-span-3" aria-labelledby="titulo-datos">
           <h2 id="titulo-datos" class="text-title font-semibold">Datos de contacto y acceso</h2>
-          <dl class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <dl class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div><dt class="text-label font-bold uppercase text-on-surface-variant">Teléfono</dt><dd class="text-body">{{ cliente.telefono ?? '—' }}</dd></div>
             <div><dt class="text-label font-bold uppercase text-on-surface-variant">Correo</dt><dd class="break-all text-body">{{ cliente.correo ?? '—' }}</dd></div>
             <div><dt class="text-label font-bold uppercase text-on-surface-variant">Dirección</dt><dd class="text-body">{{ cliente.direccion ?? '—' }}</dd></div>

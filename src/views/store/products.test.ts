@@ -84,7 +84,7 @@ describe('Registrar producto', () => {
     await campo(w, 'Nombre del producto').setValue('Arroz Costeño Extra 5 kg')
     await campo(w, 'Precio al contado').setValue('22')
     await campo(w, 'Precio de lista a crédito').setValue('24.50')
-    expect(w.text()).toContain('+11.4%') // recargo informativo
+    expect(w.text()).not.toContain('Recargo') // se quitó: no lo pide el enunciado
     await modalidad(w, 'Pago en meses').setValue(true)
     await w.get('#max-meses').setValue('1') // índice de la opción "2 meses"
 
@@ -167,7 +167,7 @@ describe('Lista de productos', () => {
     const { w } = await montar('/tienda/productos', ProductListView)
 
     expect(w.text()).toContain('Arroz Costeño Extra 5 kg')
-    expect(w.text()).toContain('S/ 24.50')
+    expect(w.text()).toContain('S/ 24.50')
     expect(w.text()).toContain('Pago en meses (hasta 2)')
     expect(w.text()).toContain('De baja (1)')
 

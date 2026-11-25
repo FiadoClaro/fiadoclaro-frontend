@@ -181,7 +181,7 @@ const formatos = [
       </section>
 
       <!-- Radios y sombras -->
-      <section class="grid gap-8 md:grid-cols-2">
+      <section class="grid grid-cols-1 gap-8 md:grid-cols-2">
         <div class="space-y-3">
           <h2 class="text-title font-semibold">Radios</h2>
           <div class="grid grid-cols-2 gap-3">
@@ -222,7 +222,7 @@ const formatos = [
           <span class="rotate-2 rounded-stamp border border-outline bg-surface-highest px-2.5 py-0.5 text-label font-bold uppercase text-on-surface-variant shadow-xs">De baja</span>
           <span class="flex size-4 items-center justify-center rounded-full bg-surface-highest text-micro font-bold text-on-surface-variant">?</span>
         </div>
-        <div class="grid gap-4 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div class="bg-notebook relative h-28 overflow-hidden rounded-card border border-surface-high">
             <span class="absolute inset-y-0 left-7 w-[1.5px] bg-notebook-margin/50" />
             <p class="p-4 pl-12 text-caption text-on-surface-variant">Fondo de cuaderno del login (<code>.bg-notebook</code>)</p>
@@ -240,7 +240,7 @@ const formatos = [
       <!-- utils/format.ts -->
       <section class="space-y-3">
         <h2 class="text-title font-semibold">Formatos (utils/format.ts)</h2>
-        <div class="overflow-x-auto rounded-card bg-surface-lowest shadow-xs">
+        <div class="relative overflow-x-auto rounded-card bg-surface-lowest shadow-xs">
           <table class="w-full text-left text-body">
             <thead class="bg-surface-container text-label font-semibold uppercase text-on-surface-variant">
               <tr>

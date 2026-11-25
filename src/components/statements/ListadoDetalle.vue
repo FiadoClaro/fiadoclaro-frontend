@@ -28,7 +28,7 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
 </script>
 
 <template>
-  <div class="grid gap-6 lg:grid-cols-12">
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
     <div class="flex flex-col gap-6 lg:col-span-8">
       <!-- Cabecera del listado -->
       <section class="relative overflow-hidden rounded-card bg-white shadow-xs" aria-label="Datos del listado">
@@ -43,7 +43,7 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
             <p v-if="enMora" class="mt-1 text-micro font-bold uppercase text-error">Pago posterior al {{ formatDate(listado.fecha_pago) }}</p>
           </div>
         </div>
-        <div class="mt-4 grid gap-4 bg-surface-low px-10 py-4 sm:grid-cols-2">
+        <div class="mt-4 grid grid-cols-1 gap-4 bg-surface-low px-10 py-4 sm:grid-cols-2">
           <div>
             <p class="text-label font-bold uppercase text-on-surface-variant">Fecha de corte</p>
             <p class="flex items-center gap-1 text-title font-bold"><img :src="iconoCorte" alt="" width="15" height="15" /> {{ formatDate(listado.fecha_corte) }}</p>
@@ -124,7 +124,7 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
             <p class="text-title font-bold text-error">{{ m(listado.total_exigible) }}</p>
           </div>
         </div>
-        <dl class="mt-4 grid gap-3 rounded-control bg-white p-4 sm:grid-cols-3">
+        <dl class="mt-4 grid grid-cols-1 gap-3 rounded-control bg-white p-4 sm:grid-cols-3">
           <div><dt class="text-label font-bold uppercase text-on-surface-variant">Días de atraso</dt><dd class="text-title font-bold text-error">{{ listado.dias_mora }} días</dd></div>
           <div><dt class="text-label font-bold uppercase text-on-surface-variant">Interés moratorio</dt><dd class="text-title font-bold text-error">{{ m(listado.interes_moratorio) }}</dd></div>
           <div><dt class="text-label font-bold uppercase text-on-surface-variant">Compensatorio por atraso</dt><dd class="text-title font-bold text-error">{{ m(listado.interes_compensatorio_mora) }}</dd></div>

@@ -76,7 +76,7 @@ describe('Registrar pago', () => {
 
     expect(payments.cotizar).toHaveBeenCalledWith(3, hoyLima())
     expect(w.text()).toContain('5 días retraso')
-    expect(w.text()).toContain('S/ 316.38')
+    expect(w.text()).toContain('S/ 316.38')
     const filas = w.findAll('tbody tr')
     expect(filas.map((f) => f.text())).toEqual([
       expect.stringContaining('Intereses moratorios'),
@@ -94,7 +94,7 @@ describe('Registrar pago', () => {
     vi.mocked(payments.cotizar).mockResolvedValue(cotizacion('2026-11-08', '313.10'))
     await w.get('input[type="date"]').setValue('2026-11-08')
     await vi.waitFor(() => expect(payments.cotizar).toHaveBeenLastCalledWith(3, '2026-11-08'))
-    await vi.waitFor(() => expect(w.text()).toContain('Registrar Pago (S/ 313.10)'))
+    await vi.waitFor(() => expect(w.text()).toContain('Registrar Pago (S/ 313.10)'))
   })
 
   it('registra con el monto exacto de la cotización y muestra el comprobante', async () => {
@@ -121,7 +121,7 @@ describe('Registrar pago', () => {
     await w.findAll('button').find((b) => b.text().startsWith('Registrar Pago'))!.trigger('click')
     await flushPromises()
     expect(payments.cotizar).toHaveBeenCalledTimes(2)
-    expect(w.text()).toContain('Registrar Pago (S/ 317.02)')
+    expect(w.text()).toContain('Registrar Pago (S/ 317.02)')
     expect(w.text()).toContain('No se aceptan pagos parciales')
   })
 })
@@ -134,7 +134,7 @@ describe('Listado de pago', () => {
     expect(filas[1]!.text()).toContain('cuota 1/3')
     expect(w.text()).toContain('Intereses por mora')
     expect(w.text()).toContain('5 días')
-    expect(w.text()).toContain('S/ 316.38') // total exigible (backend)
+    expect(w.text()).toContain('S/ 316.38') // total exigible (backend)
   })
 })
 

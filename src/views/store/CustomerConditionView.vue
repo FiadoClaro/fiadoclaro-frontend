@@ -106,7 +106,7 @@ const nombre = computed(() => (cliente.value ? `${cliente.value.nombres} ${clien
         </span>
       </p>
 
-      <form class="mt-6 grid gap-8 lg:grid-cols-12" novalidate @submit="guardar">
+      <form class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12" novalidate @submit="guardar">
         <div class="flex flex-col gap-6 lg:col-span-8">
           <div class="relative overflow-hidden rounded-card bg-white p-6 shadow-xs sm:p-8">
             <span class="pointer-events-none absolute inset-y-0 left-6 w-0.5 bg-error/25" aria-hidden="true" />

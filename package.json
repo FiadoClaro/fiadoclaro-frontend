@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "capturas": "node scripts/capturas.mjs docs/capturas 1280",
     "type-check": "vue-tsc -b",
     "types:api": "python -I scripts/gen_api_types.py docs/openapi.json src/types/api.ts"
   },
@@ -23,6 +25,7 @@
     "zod": "^3.25.67"
   },
   "devDependencies": {
+    "@playwright/test": "^1.60.0",
     "@types/node": "^22.15.32",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/test-utils": "^2.4.6",

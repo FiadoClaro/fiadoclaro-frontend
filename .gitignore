@@ -26,3 +26,7 @@ npm-debug.log*
 # Contexto local de Claude Code
 CLAUDE.md
 .claude/
+
+# Playwright
+playwright-report/
+test-results/

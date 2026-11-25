@@ -126,7 +126,7 @@ function valorCelda(row: T, key: string): unknown {
     <!-- Tabla con margen de cuaderno -->
     <div class="relative overflow-hidden rounded-card bg-white shadow-btn">
       <span class="pointer-events-none absolute inset-y-0 left-6 z-10 w-px bg-error/30" aria-hidden="true" />
-      <div class="overflow-x-auto">
+      <div class="relative overflow-x-auto">
         <table class="w-full min-w-[720px] border-collapse" :aria-busy="loading">
           <caption v-if="caption" class="sr-only">{{ caption }}</caption>
           <thead class="bg-surface-container">

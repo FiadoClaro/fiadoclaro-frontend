@@ -55,7 +55,6 @@ const datosTienda = {
   giro: z.string().trim().min(2, 'Indica el giro comercial (al menos 2 caracteres)').max(40),
   telefono: opcional(20, 'El teléfono'),
   correo: correoOpcional,
-  direccion: opcional(200, 'La dirección'),
 }
 const contactoAdmin = {
   nombre: z.string().trim().min(2, 'El nombre debe tener al menos 2 caracteres').max(120),
@@ -93,7 +92,6 @@ const { defineField, handleSubmit, errors, setFieldError, setValues, isSubmittin
     giro: 'Bodega',
     telefono: '',
     correo: '',
-    direccion: '',
     administrador: { nombre: '', telefono: '', correo: '', username: '', password: '', confirmacion: '' },
   },
 })
@@ -104,7 +102,6 @@ const [ruc] = defineField('ruc')
 const [giro] = defineField('giro')
 const [telefono] = defineField('telefono')
 const [correo] = defineField('correo')
-const [direccion] = defineField('direccion')
 const [adminNombre] = defineField('administrador.nombre')
 const [adminTelefono] = defineField('administrador.telefono')
 const [adminCorreo] = defineField('administrador.correo')
@@ -113,7 +110,7 @@ const [password] = defineField('administrador.password')
 const [confirmacion] = defineField('administrador.confirmacion')
 
 const CAMPOS = [
-  'nombre_comercial', 'razon_social', 'ruc', 'giro', 'telefono', 'correo', 'direccion',
+  'nombre_comercial', 'razon_social', 'ruc', 'giro', 'telefono', 'correo',
   'administrador.nombre', 'administrador.telefono', 'administrador.correo',
   'administrador.username', 'administrador.password', 'administrador.confirmacion',
 ] as const
@@ -150,7 +147,6 @@ onMounted(async () => {
       giro: t.giro,
       telefono: t.telefono ?? '',
       correo: t.correo ?? '',
-      direccion: t.direccion ?? '',
       administrador: {
         nombre: t.administrador?.nombre ?? '',
         telefono: t.administrador?.telefono ?? '',
@@ -182,7 +178,6 @@ const guardar = handleSubmit(async (v) => {
         giro: v.giro,
         telefono: vacioANull(v.telefono),
         correo: vacioANull(v.correo),
-        direccion: vacioANull(v.direccion),
         administrador: { nombre: v.administrador.nombre, telefono: v.administrador.telefono, correo: v.administrador.correo },
       }
       const t = await stores.actualizar(idTienda.value!, body)
@@ -195,7 +190,6 @@ const guardar = handleSubmit(async (v) => {
         giro: v.giro,
         telefono: vacioANull(v.telefono),
         correo: vacioANull(v.correo),
-        direccion: vacioANull(v.direccion),
         administrador: {
           nombre: v.administrador.nombre,
           telefono: v.administrador.telefono,
@@ -251,7 +245,7 @@ const titulo = computed(() => (editando.value ? 'Editar Tienda' : 'Registrar Nue
             <p class="text-label font-bold text-on-surface-variant">Información fiscal y radicación física de la sede</p>
           </div>
         </div>
-        <div class="grid gap-4 px-8 pb-8 pt-6 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 px-8 pb-8 pt-6 md:grid-cols-2">
           <FormField v-slot="{ id, describedBy, invalid }" label="Nombre comercial" required :error="err('nombre_comercial')"
             help="Nombre con el que los vecinos conocen el negocio. Se usa también para armar el usuario del portal de sus clientes (ej. bodegadonlucho.com).">
             <TextInput :id="id" v-model="nombreComercial" :aria-describedby="describedBy" :invalid="invalid" placeholder="Bodega Don Lucho" autocomplete="organization" />
@@ -281,10 +275,6 @@ const titulo = computed(() => (editando.value ? 'Editar Tienda' : 'Registrar Nue
             help="Correo del negocio para avisos (opcional), ej. contacto@bodegadonlucho.pe.">
             <TextInput :id="id" v-model="correo" :aria-describedby="describedBy" :invalid="invalid" type="email" :icono="iconoCorreo" :icono-alto="12" placeholder="contacto@bodegadonlucho.pe" autocomplete="email" />
           </FormField>
-          <FormField v-slot="{ id, describedBy, invalid }" label="Dirección" :error="err('direccion')" class="md:col-span-2"
-            help="Dirección física de la sede (opcional), ej. Av. Brasil 1234, Jesús María.">
-            <TextInput :id="id" v-model="direccion" :aria-describedby="describedBy" :invalid="invalid" placeholder="Av. Brasil 1234" maxlength="200" autocomplete="street-address" />
-          </FormField>
         </div>
       </div>
 
@@ -297,7 +287,7 @@ const titulo = computed(() => (editando.value ? 'Editar Tienda' : 'Registrar Nue
             <p class="text-label font-bold text-on-surface-variant">Persona natural titular o encargada legal</p>
           </div>
         </div>
-        <div class="grid gap-4 px-8 pb-8 pt-6 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 px-8 pb-8 pt-6 md:grid-cols-2">
           <FormField v-slot="{ id, describedBy, invalid }" label="Nombre completo del administrador" required :error="err('administrador.nombre')" class="md:col-span-2"
             help="Nombres y apellidos de la persona que administrará la tienda en FiadoClaro.">
             <TextInput :id="id" v-model="adminNombre" :aria-describedby="describedBy" :invalid="invalid" :icono="iconoPersona" placeholder="Luis Morales Vega" autocomplete="name" class="md:max-w-md" />
@@ -322,7 +312,7 @@ const titulo = computed(() => (editando.value ? 'Editar Tienda' : 'Registrar Nue
             <p class="text-label font-bold text-on-surface-variant">Parámetros de autenticación para el Cuaderno Digital</p>
           </div>
         </div>
-        <div class="grid gap-4 px-8 pb-8 pt-6 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 px-8 pb-8 pt-6 md:grid-cols-2">
           <FormField v-slot="{ id, describedBy, invalid }" label="Usuario de acceso al sistema" required :error="err('administrador.username')" class="md:col-span-2"
             help="Con este usuario el administrador inicia sesión. De 4 a 60 caracteres: letras, números, punto, guion, guion bajo o @ (ej. donlucho_admin). Debe ser único.">
             <TextInput :id="id" v-model="usuario" :aria-describedby="describedBy" :invalid="invalid" :icono="iconoPersona" placeholder="donlucho_admin"

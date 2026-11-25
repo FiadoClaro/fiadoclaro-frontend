@@ -14,6 +14,7 @@ import DataTable from '@/components/ui/DataTable.vue'
 import StatusStamp from '@/components/ui/StatusStamp.vue'
 import MoneyText from '@/components/ui/MoneyText.vue'
 import FormField from '@/components/forms/FormField.vue'
+import HelpTip from '@/components/ui/HelpTip.vue'
 import SearchSelect from '@/components/forms/SearchSelect.vue'
 import type { ResultadoBusqueda } from '@/components/forms/estilos'
 import type { Columna } from '@/components/ui/tabla'
@@ -145,7 +146,7 @@ const columnas: Columna[] = [
         </button>
       </div>
       <p v-if="errorGenerar" role="alert" class="mt-3 rounded-control bg-error-container px-3 py-2 text-caption font-semibold text-error">{{ errorGenerar }}</p>
-      <div v-if="resultado" class="mt-4 grid gap-4 md:grid-cols-2" aria-live="polite">
+      <div v-if="resultado" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2" aria-live="polite">
         <div class="rounded-control bg-success-container/60 p-3">
           <p class="text-caption font-bold text-success">Generados ({{ resultado.generados.length }})</p>
           <ul class="mt-1 space-y-0.5 text-caption">
@@ -196,6 +197,7 @@ const columnas: Columna[] = [
             <label class="flex items-center gap-1 text-caption font-semibold text-on-surface-variant">
               Corte <input v-model="filtroCorte" type="date" class="h-9 rounded-control bg-surface-low px-2 text-body shadow-inset" />
             </label>
+            <HelpTip campo="Filtros de listados" texto="Filtra por vecino y por la fecha de corte del listado. Los chips filtran por estado (pendiente o pagado)." />
           </div>
         </template>
 

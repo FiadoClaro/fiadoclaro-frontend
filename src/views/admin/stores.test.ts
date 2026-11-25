@@ -101,7 +101,6 @@ describe('Registrar tienda', () => {
       giro: 'Bodega',
       telefono: null,
       correo: null,
-      direccion: null,
       administrador: { nombre: 'Carmela Soto', telefono: '987654321', correo: 'carmela@gmail.com', username: 'chacarera', password: 'Clave2026*' },
     })
     expect(router.currentRoute.value.name).toBe('admin-tiendas')

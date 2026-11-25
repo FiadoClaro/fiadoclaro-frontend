@@ -78,7 +78,6 @@ const columnas: Columna[] = [
   { key: 'tasa', label: 'Tasa / moratoria', class: 'min-w-[130px]' },
   { key: 'limite', label: 'Límite', align: 'right' },
   { key: 'utilizado', label: 'Crédito utilizado', class: 'min-w-[210px]' },
-  { key: 'ciclo', label: 'Corte / pago' },
   { key: 'estado', label: 'Estado', align: 'center' },
   { key: 'acciones', label: 'Acciones', align: 'right' },
 ]
@@ -171,7 +170,11 @@ async function confirmar() {
           <span :class="colorAvatar(row)" class="flex size-9 shrink-0 items-center justify-center rounded-full text-body font-semibold" aria-hidden="true">
             {{ iniciales(`${row.nombres} ${row.apellidos}`) }}
           </span>
-          <span class="text-body-lg font-semibold text-on-surface group-hover:underline">{{ row.nombres }} {{ row.apellidos }}</span>
+          <span class="min-w-0">
+            <span class="block text-body-lg font-semibold text-on-surface group-hover:underline">{{ row.nombres }} {{ row.apellidos }}</span>
+            <!-- No hay columna de corte en el Figma: el ciclo va como dato secundario del cliente. -->
+            <span class="block text-caption text-on-surface-variant">Corte día {{ row.condicion.dia_corte }} · {{ formatTime(row.condicion.hora_corte) }} · pago día {{ row.condicion.dia_pago }}</span>
+          </span>
         </RouterLink>
       </template>
       <template #cell-dni="{ row }">
@@ -187,10 +190,6 @@ async function confirmar() {
       </template>
       <template #cell-utilizado="{ row }">
         <BarraCredito :utilizado="row.resumen.utilizado" :porcentaje="row.resumen.porcentaje_utilizado" :moneda="row.condicion.moneda" :apagado="row.estado === 'BAJA'" />
-      </template>
-      <template #cell-ciclo="{ row }">
-        <p class="text-caption"><span class="text-on-surface-variant">Corte:</span> día {{ row.condicion.dia_corte }} · {{ formatTime(row.condicion.hora_corte) }}</p>
-        <p class="text-caption"><span class="text-on-surface-variant">Pago:</span> día {{ row.condicion.dia_pago }}</p>
       </template>
       <template #cell-estado="{ row }">
         <StatusStamp :estado="estadoSello(row)" />

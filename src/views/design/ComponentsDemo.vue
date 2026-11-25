@@ -121,7 +121,7 @@ const estados = ['ACTIVA', 'ACTIVO', 'AL_DIA', 'EN_MORA', 'BAJA', 'PENDIENTE', '
     </div>
 
     <!-- ===== Formularios ===== -->
-    <div class="grid gap-6 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <!-- Variante blanca (Figma 3) -->
       <div class="space-y-4 rounded-card bg-white p-6 shadow-xs">
         <h3 class="text-title font-semibold">Campos · variante blanca (Figma 3)</h3>
@@ -171,7 +171,7 @@ const estados = ['ACTIVA', 'ACTIVO', 'AL_DIA', 'EN_MORA', 'BAJA', 'PENDIENTE', '
       <!-- Variante rellena (Figma 5) -->
       <div class="space-y-4 rounded-card bg-white p-6 shadow-xs">
         <h3 class="text-title font-semibold">Campos · variante rellena (Figma 5)</h3>
-        <div class="grid gap-4 rounded-control bg-surface-low/70 p-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 rounded-control bg-surface-low/70 p-4 sm:grid-cols-2">
           <FormField v-slot="{ labelId, describedBy }" label="Moneda del crédito" help="Moneda en la que se otorga el crédito y se cobran las cuotas." required tono="claro">
             <SegmentedToggle
               v-model="moneda"
@@ -236,7 +236,7 @@ const estados = ['ACTIVA', 'ACTIVO', 'AL_DIA', 'EN_MORA', 'BAJA', 'PENDIENTE', '
             />
           </FormField>
         </div>
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField v-slot="{ id, describedBy, invalid }" label="Límite máximo de crédito" help="Monto máximo que el vecino puede deber a la vez." required tono="claro">
             <MoneyInput :id="id" v-model="limite" :moneda="moneda" variante="relleno" :aria-describedby="describedBy" :invalid="invalid" />
           </FormField>
@@ -252,7 +252,7 @@ const estados = ['ACTIVA', 'ACTIVO', 'AL_DIA', 'EN_MORA', 'BAJA', 'PENDIENTE', '
               :options="[1, 2, 3, 6, 12].map((m) => ({ value: m, label: `${m} ${m === 1 ? 'mes' : 'meses'} (${m * 30} días)` }))"
             />
           </FormField>
-          <FormField v-slot="{ id, describedBy, invalid }" label="Día y hora de corte" help="Las compras hechas antes de esta fecha y hora entran al listado de este mes; las posteriores, al del mes siguiente. Día de 1 a 28." required tono="claro">
+          <FormField v-slot="{ id, describedBy, invalid }" label="Día y hora de corte" help="Las compras hechas hasta esta fecha y hora (inclusive) entran al listado de este mes; las posteriores, al del mes siguiente. Día de 1 a 28." required tono="claro">
             <div class="flex gap-2">
               <DayInput :id="id" v-model="diaCorte" :aria-describedby="describedBy" :invalid="invalid" aria-label="Día de corte" />
               <TimeInput v-model="horaCorte" :aria-describedby="describedBy" aria-label="Hora de corte" />
@@ -276,7 +276,7 @@ const estados = ['ACTIVA', 'ACTIVO', 'AL_DIA', 'EN_MORA', 'BAJA', 'PENDIENTE', '
     </div>
 
     <!-- ===== Sellos, montos y tasas ===== -->
-    <div class="grid gap-6 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div class="space-y-3 rounded-card bg-white p-6 shadow-xs">
         <h3 class="text-title font-semibold">StatusStamp</h3>
         <div class="flex flex-wrap items-center gap-4">

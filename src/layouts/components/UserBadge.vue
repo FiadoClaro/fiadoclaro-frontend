@@ -1,11 +1,11 @@
 <script setup lang="ts">
 /**
- * Usuario de la sesión en la cabecera: avatar con iniciales, nombre y (opcional) una etiqueta de rol.
- * El Figma usa una foto; como el backend no guarda fotos, se muestran las iniciales.
+ * Usuario de la sesión en la cabecera: avatar (foto por enlace o iniciales), nombre y
+ * (opcional) una etiqueta de rol. La foto se cambia en Mi perfil.
  */
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
-import { iniciales } from '../nav'
+import UserAvatar from '@/components/ui/UserAvatar.vue'
 
 defineProps<{ etiqueta?: string }>()
 
@@ -15,12 +15,7 @@ const nombre = computed(() => auth.usuario?.nombre ?? '')
 
 <template>
   <div class="flex items-center gap-2">
-    <span
-      class="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-fixed text-caption font-semibold text-primary"
-      aria-hidden="true"
-    >
-      {{ iniciales(nombre) }}
-    </span>
+    <UserAvatar :nombre="nombre" :foto="auth.usuario?.foto_url" />
     <div class="hidden min-w-0 sm:block">
       <p class="truncate text-caption font-semibold text-on-surface">{{ nombre }}</p>
       <p v-if="etiqueta" class="text-label font-bold text-on-surface-variant">{{ etiqueta }}</p>

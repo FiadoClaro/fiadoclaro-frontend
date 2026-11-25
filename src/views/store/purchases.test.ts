@@ -102,7 +102,7 @@ describe('Registrar compra', () => {
 
     await elegirEn(w, 'DNI o nombre', 'rosa', 'Rosa Flores Benites')
     expect(customers.credito).toHaveBeenCalledWith(1)
-    expect(w.text()).toContain('S/ 593.26') // disponible real
+    expect(w.text()).toContain('S/ 593.26') // disponible real
 
     await agregar(w, 'Arroz', '1')
     await w.findAll('input[type="radio"]').find((r) => (r.element as HTMLInputElement).value === 'CUOTAS')!.setValue(true)
@@ -116,10 +116,10 @@ describe('Registrar compra', () => {
         fecha_hora: null,
       }),
     )
-    await vi.waitFor(() => expect(w.text()).toContain('S/ 26.74')) // total a pagar del backend
-    expect(w.text()).toContain('S/ 8.92 / mes')
+    await vi.waitFor(() => expect(w.text()).toContain('S/ 26.74')) // total a pagar del backend
+    expect(w.text()).toContain('S/ 8.92 / mes')
     expect(w.text()).toContain('Compra dentro del límite')
-    expect(w.text()).toContain('S/ 568.76') // remanente tras compra
+    expect(w.text()).toContain('S/ 568.76') // remanente tras compra
     expect(w.text()).toContain('Máximo permitido: 3 meses')
   })
 
@@ -135,15 +135,15 @@ describe('Registrar compra', () => {
   it('si excede el crédito, muestra el bloqueo con el mensaje del backend y no deja registrar', async () => {
     vi.mocked(purchases.simular).mockResolvedValue({
       ...simCuotas, modalidad: 'FIN_MES', monto_total: '735.00', excede_credito: true, deficit: '141.74', credito_disponible_despues: '-141.74',
-      mensaje: 'La compra (S/ 735.00) excede el crédito disponible del cliente (S/ 593.26) en S/ 141.74. No se puede registrar.',
+      mensaje: 'La compra (S/ 735.00) excede el crédito disponible del cliente (S/ 593.26) en S/ 141.74. No se puede registrar.',
     })
     const { w } = await montar()
     await elegirEn(w, 'DNI o nombre', 'rosa', 'Rosa Flores Benites')
     await agregar(w, 'Arroz', '30')
 
     await vi.waitFor(() => expect(w.text()).toContain('Exceso de crédito bloqueado'))
-    expect(w.text()).toContain('excede el crédito disponible del cliente (S/ 593.26) en S/ 141.74')
-    expect(w.text()).toContain('Déficit: S/ 141.74')
+    expect(w.text()).toContain('excede el crédito disponible del cliente (S/ 593.26) en S/ 141.74')
+    expect(w.text()).toContain('Déficit: S/ 141.74')
     const boton = w.findAll('button').find((b) => b.text().includes('Registrar Compra'))!
     expect(boton.attributes('disabled')).toBeDefined()
   })
@@ -180,12 +180,12 @@ describe('Cronograma de pagos', () => {
     const w = mount(CronogramaPagos, { props: { compra: simCuotas, clienteNombre: 'Rosa Flores Benites', clienteDni: '08765432' } })
     const filas = w.findAll('tbody tr')
     expect(filas).toHaveLength(3)
-    expect(filas[2]!.text()).toContain('S/ 8.90') // la última cuota ajusta el redondeo
+    expect(filas[2]!.text()).toContain('S/ 8.90') // la última cuota ajusta el redondeo
     const total = w.get('tfoot').text()
-    expect(total).toContain('S/ 2.24') // interés total (incluye gracia)
-    expect(total).toContain('S/ 24.98') // amortización = monto capitalizado
-    expect(total).toContain('S/ 26.74') // total a pagar
+    expect(total).toContain('S/ 2.24') // interés total (incluye gracia)
+    expect(total).toContain('S/ 24.98') // amortización = monto capitalizado
+    expect(total).toContain('S/ 26.74') // total a pagar
     expect(w.text()).toContain('Días de gracia: 17')
-    expect(w.text()).toContain('50.8294 %') // TCEA
+    expect(w.text()).toContain('50.8294 %') // TCEA
   })
 })

@@ -37,18 +37,18 @@ describe('redondearTexto (half up, sin float)', () => {
 
 describe('formatMoney', () => {
   it('soles con separador de miles y 2 decimales', () => {
-    expect(formatMoney('1234.56')).toBe('S/ 1,234.56')
-    expect(formatMoney('1234567.5', 'PEN')).toBe('S/ 1,234,567.50')
-    expect(formatMoney('0')).toBe('S/ 0.00')
+    expect(formatMoney('1234.56')).toBe('S/ 1,234.56')
+    expect(formatMoney('1234567.5', 'PEN')).toBe('S/ 1,234,567.50')
+    expect(formatMoney('0')).toBe('S/ 0.00')
   })
   it('dólares', () => {
-    expect(formatMoney('99', 'USD')).toBe('US$ 99.00')
+    expect(formatMoney('99', 'USD')).toBe('US$ 99.00')
   })
   it('negativos', () => {
-    expect(formatMoney('-8.5')).toBe('-S/ 8.50')
+    expect(formatMoney('-8.5')).toBe('-S/ 8.50')
   })
   it('redondea half up', () => {
-    expect(formatMoney('108.445')).toBe('S/ 108.45')
+    expect(formatMoney('108.445')).toBe('S/ 108.45')
   })
   it('sin valor', () => {
     expect(formatMoney(null)).toBe(SIN_VALOR)
@@ -59,15 +59,15 @@ describe('formatMoney', () => {
 
 describe('formatRate', () => {
   it('2 decimales por defecto', () => {
-    expect(formatRate('3.5000000')).toBe('3.50 %')
-    expect(formatRate('114.68')).toBe('114.68 %')
+    expect(formatRate('3.5000000')).toBe('3.50 %')
+    expect(formatRate('114.68')).toBe('114.68 %')
   })
   it('más decimales cuando se piden (hasta 7)', () => {
-    expect(formatRate('3.5123456', 7)).toBe('3.5123456 %')
-    expect(formatRate('51.1069', 4)).toBe('51.1069 %')
+    expect(formatRate('3.5123456', 7)).toBe('3.5123456 %')
+    expect(formatRate('51.1069', 4)).toBe('51.1069 %')
   })
   it('redondea half up', () => {
-    expect(formatRate('2.005')).toBe('2.01 %')
+    expect(formatRate('2.005')).toBe('2.01 %')
   })
   it('sin valor', () => {
     expect(formatRate(null)).toBe(SIN_VALOR)

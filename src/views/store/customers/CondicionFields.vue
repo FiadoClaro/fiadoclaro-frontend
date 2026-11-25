@@ -84,7 +84,7 @@ const avisoTopeMora = computed(() => superaTope(props.equivMoratoria, props.tope
 <template>
   <div class="flex flex-col gap-6">
     <!-- Moneda y periodo -->
-    <div class="grid gap-4 rounded-control bg-surface-low/70 p-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 rounded-control bg-surface-low/70 p-4 sm:grid-cols-2">
       <FormField v-slot="{ labelId, describedBy }" label="Moneda del crédito" required tono="claro" :error="moneda.errorMessage.value"
         help="Moneda en la que se otorga la línea de crédito, se registran las compras y se cobran los pagos. El tope BCRP depende de la moneda.">
         <SegmentedToggle v-model="moneda.value.value" :options="opcionesMoneda" :labelledby="labelId" :describedby="describedBy" />
@@ -97,7 +97,7 @@ const avisoTopeMora = computed(() => superaTope(props.equivMoratoria, props.tope
 
     <!-- Tasa compensatoria -->
     <div class="flex flex-col gap-4 rounded-control bg-surface-low/70 p-4">
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <FormField v-slot="{ id, describedBy, invalid }" label="Tasa de interés compensatoria pactada (%)" required tono="claro"
           help-title="Ayuda tasa pactada" :error="valor.errorMessage.value"
           help="Es el interés compensatorio convenido con el cliente por el financiamiento en bodega. Escribe el porcentaje: 3.5 = 3.5 %. Su TEA no puede superar el tope del BCRP.">
@@ -132,7 +132,7 @@ const avisoTopeMora = computed(() => superaTope(props.equivMoratoria, props.tope
 
     <!-- Tasa moratoria -->
     <div class="flex flex-col gap-4 rounded-control bg-surface-low/70 p-4">
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <FormField v-slot="{ id, describedBy, invalid }" label="Tasa moratoria (%)" required tono="claro" :error="valorMora.errorMessage.value"
           help="Interés adicional que se cobra por los días de atraso sobre el total que debió pagarse. Por norma no puede superar el tope moratorio del BCRP.">
           <RateInput :id="id" v-model="valorMora.value.value" :periodo="nombrePeriodo" variante="blanco" :aria-describedby="describedBy" :invalid="invalid" />
@@ -162,7 +162,7 @@ const avisoTopeMora = computed(() => superaTope(props.equivMoratoria, props.tope
     </div>
 
     <!-- Límites y plazos -->
-    <div class="grid gap-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <FormField v-slot="{ id, describedBy, invalid }" label="Límite máximo de fiado / crédito" required tono="claro" :error="limite.errorMessage.value"
         help="Monto máximo que el vecino puede deber a la vez (capital pendiente). No se permiten compras que lo excedan.">
         <MoneyInput :id="id" v-model="limite.value.value" :moneda="moneda.value.value" variante="relleno" :aria-describedby="describedBy" :invalid="invalid" />
@@ -173,7 +173,7 @@ const avisoTopeMora = computed(() => superaTope(props.equivMoratoria, props.tope
           :aria-describedby="describedBy" :invalid="invalid" />
       </FormField>
       <FormField v-slot="{ id, describedBy, invalid }" label="Día y hora de corte contable" required tono="claro" :error="diaCorte.errorMessage.value ?? horaCorte.errorMessage.value"
-        help="Las compras hechas antes de este día y hora entran al listado de pago del mes; las posteriores (incluida la hora exacta) pasan al ciclo siguiente. Día de 1 a 28.">
+        help="Las compras hechas hasta este día y hora (incluida la hora exacta) entran al listado de pago del mes; las posteriores pasan al ciclo siguiente. Día de 1 a 28.">
         <div class="flex gap-2">
           <DayInput :id="id" v-model="diaCorte.value.value" :aria-describedby="describedBy" :invalid="invalid" aria-label="Día de corte" />
           <TimeInput v-model="horaCorte.value.value" :aria-describedby="describedBy" :invalid="!!horaCorte.errorMessage.value" aria-label="Hora de corte" />

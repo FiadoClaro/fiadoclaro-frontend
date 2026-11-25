@@ -39,7 +39,7 @@ defineProps<{ diaCorte: number | null; horaCorte: string; diaPago: number | null
         <div class="text-caption">
           <p class="font-semibold text-on-surface">Corte estricto a las {{ horaCorte || '—' }} hrs</p>
           <p class="text-on-surface-variant">
-            Las compras del día {{ diaCorte ?? '—' }} desde las {{ horaCorte || '—' }} (inclusive) pasan al siguiente ciclo de facturación de la bodega.
+            Las compras del día {{ diaCorte ?? '—' }} hasta las {{ horaCorte || '—' }} (inclusive) entran en este ciclo; las de después pasan al siguiente ciclo de facturación de la bodega.
           </p>
         </div>
       </li>

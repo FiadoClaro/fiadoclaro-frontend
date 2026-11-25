@@ -210,7 +210,7 @@ const nombreCompleto = computed(() => `${nombres.value ?? ''} ${apellidos.value 
     <p v-if="cargando" class="rounded-card bg-white p-8 text-center text-body text-on-surface-variant shadow-xs">Cargando cliente…</p>
     <p v-else-if="errorCarga" role="alert" class="rounded-card bg-error-container p-6 text-body font-semibold text-error">{{ errorCarga }}</p>
 
-    <form v-else class="grid gap-8 lg:grid-cols-12" novalidate @submit="guardar">
+    <form v-else class="grid grid-cols-1 gap-8 lg:grid-cols-12" novalidate @submit="guardar">
       <div class="flex flex-col gap-8 lg:col-span-8">
         <!-- ============ 1. Datos generales ============ -->
         <div class="relative overflow-hidden rounded-card bg-white p-6 shadow-xs sm:p-8">
@@ -223,7 +223,7 @@ const nombreCompleto = computed(() => `${nombres.value ?? ''} ${apellidos.value 
                 <p class="text-caption text-on-surface-variant">Información personal y de contacto para el registro vecinal</p>
               </div>
             </div>
-            <div class="grid gap-4 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField v-slot="{ id, describedBy, invalid }" label="Nombres" required tono="claro" :error="err('nombres')" help="Nombres del vecino tal como figuran en su DNI.">
                 <TextInput :id="id" v-model="nombres" variante="relleno" :icono="iconoNombre" :aria-describedby="describedBy" :invalid="invalid" placeholder="Rosa" autocomplete="given-name" maxlength="80" />
               </FormField>
@@ -278,7 +278,7 @@ const nombreCompleto = computed(() => `${nombres.value ?? ''} ${apellidos.value 
                 </div>
                 <img :src="iconoLlave" alt="" width="19.17" height="10" />
               </div>
-              <div class="grid gap-4 sm:grid-cols-2">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <FormField v-slot="{ id, describedBy, invalid }" label="Usuario de portal" tono="claro" :error="err('acceso.username')"
                   :help="`Si lo dejas vacío se arma solo con el DNI y el dominio de la tienda: ${usuarioSugerido}. Si lo escribes, debe empezar con el DNI.`">
                   <TextInput :id="id" v-model="usuario" variante="relleno" :icono="iconoUsuario" :aria-describedby="describedBy" :invalid="invalid"

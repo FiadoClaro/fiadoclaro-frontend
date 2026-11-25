@@ -5,7 +5,6 @@
  *  - Registrar: POST /products.  Editar: PUT /products/{id} con el producto COMPLETO.
  *  - Reglas (las mismas del backend): al menos una modalidad de fiado; si permite meses, el máximo
  *    de meses es obligatorio (1 a 36); el precio a crédito no puede ser menor al de contado.
- *  - El recargo "+x %" es solo informativo (no se envía).
  */
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
@@ -25,7 +24,6 @@ import { useAuthStore } from '@/stores/auth'
 import { useToastStore } from '@/stores/toast'
 import { aplicarErroresApi } from '@/utils/erroresFormulario'
 import { compararDecimales, esDecimalPositivo } from '@/utils/decimalInput'
-import { recargoPorcentaje } from '@/utils/recargo'
 import type { ProductoCreate } from '@/types/api'
 import { UNIDAD_OTRA, UNIDADES } from './unidades'
 import iconoFicha from '@/assets/icons/ficha-catalogo.svg'
@@ -122,7 +120,6 @@ function alElegirUnidad(v: string | null) {
 
 const opcionesMeses = Array.from({ length: 36 }, (_, i) => ({ value: i + 1, label: `${i + 1} ${i === 0 ? 'mes' : 'meses'}` }))
 const simbolo = computed(() => (moneda.value === 'USD' ? 'US$' : 'S/'))
-const recargo = computed(() => recargoPorcentaje(contado.value, credito.value))
 
 // Al activar "Pago en meses" se propone 3 meses; al quitarlo, el máximo se borra (el backend lo guarda como null).
 function alternarCuotas(v: boolean) {
@@ -246,7 +243,7 @@ const guardar = handleSubmit(
             help="Detalle opcional para distinguir el producto (presentación, tamaño, sabor). Máximo 300 caracteres.">
             <TextInput :id="id" v-model="descripcion" :aria-describedby="describedBy" :invalid="invalid" placeholder="Leche evaporada entera, lata de 400 g" maxlength="300" />
           </FormField>
-          <div class="grid gap-4 md:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField v-slot="{ id, describedBy, invalid }" label="Marca" :error="err('marca')" help="Marca comercial del producto (opcional), ej. Gloria.">
               <TextInput :id="id" v-model="marca" :aria-describedby="describedBy" :invalid="invalid" placeholder="Gloria" maxlength="60" />
             </FormField>
@@ -288,7 +285,7 @@ const guardar = handleSubmit(
             <SegmentedToggle v-model="moneda" :labelledby="labelId" :describedby="describedBy" :options="[{ value: 'PEN', label: 'Soles (S/)' }, { value: 'USD', label: 'Dólares ($)' }]" />
           </FormField>
 
-          <div class="grid gap-4 md:grid-cols-2">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div class="rounded-card bg-surface-low p-4">
               <FormField v-slot="{ id, describedBy, invalid }" label="Precio al contado" required :error="err('precio_contado')" hint="Cobro en mostrador"
                 help="Precio de venta pagando en efectivo en el momento. Máximo 2 decimales, ej. 4.20.">
@@ -302,12 +299,6 @@ const guardar = handleSubmit(
                 <DecimalInput :id="id" v-model="credito" :decimales="2" :prefijo="simbolo" :aria-describedby="describedBy" :invalid="invalid"
                   placeholder="0.00" class="[&_input]:h-11 [&_input]:text-left [&_input]:text-[28px] [&_input]:font-bold [&_input]:tracking-[-0.56px] [&_input]:text-primary" />
               </FormField>
-              <p class="mt-1 flex items-center justify-between text-caption text-primary">
-                Recargo fiado integrado
-                <span v-if="recargo" class="rounded-stamp bg-primary/10 px-2 py-0.5 text-label font-bold" title="Dato informativo: no se guarda">
-                  {{ recargo.startsWith('-') ? '' : '+' }}{{ recargo }}%
-                </span>
-              </p>
             </div>
           </div>
 
@@ -319,7 +310,7 @@ const guardar = handleSubmit(
               </p>
               <HelpTip campo="Modalidad de venta para fiado" texto="Cómo puede pagarse este producto cuando se fía. Puedes marcar una o las dos. Debe haber al menos una." />
             </div>
-            <div class="grid gap-4 md:grid-cols-2">
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
               <label :class="finMes ? 'border-2 border-primary p-[18px]' : 'border border-transparent p-[19px]'"
                 class="flex cursor-pointer items-start gap-2 rounded-control bg-white shadow-xs has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-container">
                 <input :checked="finMes" type="checkbox" class="mt-1 size-[13px] accent-primary" @change="finMes = ($event.target as HTMLInputElement).checked" />

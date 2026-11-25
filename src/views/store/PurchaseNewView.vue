@@ -226,7 +226,7 @@ async function registrar() {
       </div>
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-12">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <!-- ============ 1. Cliente ============ -->
       <section class="rounded-card bg-white p-6 shadow-xs lg:col-span-5" aria-labelledby="titulo-cliente">
         <FormField v-slot="{ id, describedBy }" label="1. Selección de vecino / cliente" help="Busca al vecino por su DNI o su nombre. Solo aparecen clientes activos; si está en mora igual puede comprar mientras tenga crédito disponible.">
@@ -254,7 +254,7 @@ async function registrar() {
         <p v-else-if="errorCredito" role="alert" class="mt-4 pl-4 text-caption text-error">{{ errorCredito }}</p>
         <p v-else-if="!credito" class="mt-4 pl-4 text-caption text-on-surface-variant">Cargando línea de crédito…</p>
         <div v-else class="mt-4 flex flex-col gap-3 pl-4">
-          <div class="grid gap-3 sm:grid-cols-3">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div class="rounded-control bg-surface-low p-3">
               <p class="text-label font-bold uppercase text-on-surface-variant">Límite aprobado</p>
               <p class="text-headline font-bold">{{ formatMoney(credito.limite, cliente.condicion.moneda) }}</p>
@@ -270,7 +270,7 @@ async function registrar() {
               <p class="text-caption text-tertiary">Margen de fiado actual</p>
             </div>
           </div>
-          <div class="grid gap-3 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div class="flex items-center gap-2 rounded-control bg-surface-low p-3">
               <img :src="iconoCorte" alt="" width="15" height="15" />
               <div>
@@ -293,7 +293,7 @@ async function registrar() {
       <div class="flex flex-col gap-6 lg:col-span-8">
         <section class="rounded-card bg-white p-6 shadow-xs" aria-labelledby="titulo-productos">
           <h2 id="titulo-productos" class="mb-3 text-label font-bold uppercase text-primary">2. Agregar productos al cuaderno</h2>
-          <div class="grid gap-3 sm:grid-cols-[1fr_9rem_auto] sm:items-end">
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_9rem_auto] sm:items-end">
             <FormField v-slot="{ id, describedBy }" label="Buscar producto del catálogo" :error="errorItem"
               help="Escribe el nombre, la marca o el proveedor. Solo aparecen productos activos; los de otra moneda que la del cliente no se pueden elegir.">
               <SearchSelect :id="id" :aria-describedby="describedBy" :buscar="buscarProductos" :disabled="!cliente"
@@ -316,7 +316,7 @@ async function registrar() {
           <h2 id="titulo-detalle" class="flex items-center gap-2 px-8 pb-2 pt-6 text-title font-semibold">
             <img :src="iconoDetalle" alt="" width="16" height="16" /> Detalle de Productos en este Fiado
           </h2>
-          <div class="overflow-x-auto px-6">
+          <div class="relative overflow-x-auto px-6">
             <table class="w-full min-w-[560px] text-body">
               <caption class="sr-only">Productos de la compra</caption>
               <thead class="text-label font-semibold uppercase text-on-surface-variant">
@@ -361,7 +361,7 @@ async function registrar() {
               </p>
               <p v-if="items.length && !permiteCuotas" class="text-caption text-on-surface-variant">Algún producto no permite cuotas.</p>
             </div>
-            <div class="flex w-full flex-col gap-2 sm:w-72">
+            <div class="flex w-full flex-col gap-2 sm:w-96">
               <SegmentedToggle v-model="modalidad" :options="opcionesModalidad" :disabled="!cliente" aria-label="Modalidad de fiado" />
               <div v-if="modalidad === 'CUOTAS'" class="flex items-center justify-end gap-2">
                 <label for="num-cuotas" class="text-caption font-semibold">Plazo</label>

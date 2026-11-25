@@ -120,7 +120,7 @@ describe('Registrar cliente', () => {
     const { w } = await montar('/tienda/clientes/nuevo', CustomerFormView)
     await campo(w, 'Tasa de interés compensatoria').setValue('3.5')
     await vi.waitFor(() => expect(finance.equivalencias).toHaveBeenCalledWith({ tipo: 'EFECTIVA', valor: '3.5', periodo_dias: 30, capitalizacion_dias: null }))
-    await vi.waitFor(() => expect(w.text()).toContain('TEA 51.1069 %'))
+    await vi.waitFor(() => expect(w.text()).toContain('TEA 51.1069 %'))
   })
 
   it('envía el cliente con sus condiciones y acceso, y va a su detalle', async () => {
@@ -179,7 +179,7 @@ describe('Registrar cliente', () => {
   })
 
   it('si la TEA supera el tope BCRP, marca la tasa con el mensaje del backend', async () => {
-    const mensaje = 'La tasa compensatoria equivale a una TEA de 150.0000000 %, que supera el tope vigente de 114.68 %'
+    const mensaje = 'La tasa compensatoria equivale a una TEA de 150.0000000 %, que supera el tope vigente de 114.68 %'
     vi.mocked(api.crear).mockRejectedValue(new ApiError(mensaje, 'tasa_supera_tope', 422))
     const { w } = await montar('/tienda/clientes/nuevo', CustomerFormView)
     await llenarDatos(w)
@@ -213,7 +213,7 @@ describe('Cartera de clientes', () => {
     const { w } = await montar('/tienda/clientes', CustomerListView)
     expect(w.text()).toContain('En mora (1)')
     expect(w.text()).toContain('Rosa Flores Benites')
-    expect(w.text()).toContain('S/ 206.74')
+    expect(w.text()).toContain('S/ 206.74')
     expect(w.text()).toContain('25.84%')
     expect(w.find('[role="progressbar"]').attributes('aria-valuenow')).toBe('25.84')
 

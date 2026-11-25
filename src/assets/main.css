@@ -50,7 +50,7 @@
     --fc-tertiary: 115 71 0; /* #734700 crédito usado alto (texto) */
     --fc-tertiary-container: 148 93 0; /* #945d00 crédito usado alto (barra) */
     --fc-tertiary-fixed: 255 221 184; /* #ffddb8 avisos ámbar */
-    --fc-success: 22 163 74; /* #16a34a validación correcta */
+    --fc-success: 21 128 61; /* #15803d validación correcta (el Figma usa #16a34a; se oscurece para contraste AA 4.5:1) */
     --fc-success-container: 220 252 231; /* #dcfce7 fondo de validación correcta */
     --fc-accent: 245 158 11; /* #f59e0b check dorado del logo */
 

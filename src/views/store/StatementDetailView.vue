@@ -63,7 +63,7 @@ const elegido = computed({
     <p v-else-if="error" role="alert" class="mt-6 rounded-card bg-error-container p-6 text-body font-semibold text-error">{{ error }}</p>
 
     <template v-else-if="listado">
-      <div class="mt-6 grid gap-4 rounded-card bg-white p-4 shadow-xs sm:grid-cols-2">
+      <div class="mt-6 grid grid-cols-1 gap-4 rounded-card bg-white p-4 shadow-xs sm:grid-cols-2">
         <div>
           <p class="text-label font-bold uppercase text-on-surface-variant">Cliente / libreta deudor</p>
           <p class="flex h-[42px] items-center rounded-control bg-surface-low px-3 text-body font-semibold">{{ listado.cliente }} (DNI: {{ listado.dni }})</p>

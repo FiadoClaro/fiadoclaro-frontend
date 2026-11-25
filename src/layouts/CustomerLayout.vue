@@ -12,6 +12,8 @@ import UserBadge from './components/UserBadge.vue'
 import type { SeccionMenu } from './nav'
 import iconoEstado from '@/assets/icons/nav-estado-cuenta.svg'
 import iconoPerfil from '@/assets/icons/nav-mi-perfil.svg'
+import iconoCompras from '@/assets/icons/nav-compra.svg'
+import iconoListados from '@/assets/icons/nav-listado.svg'
 import iconoCabecera from '@/assets/icons/header-estado-cuenta.svg'
 
 const route = useRoute()
@@ -19,7 +21,12 @@ const route = useRoute()
 const secciones: SeccionMenu[] = [
   {
     titulo: 'Portal cliente',
-    items: [{ texto: 'Mi estado de cuenta', to: '/portal', icono: iconoEstado, ancho: 15.83, alto: 15, exacto: true }],
+    items: [
+      { texto: 'Mi estado de cuenta', to: '/portal', icono: iconoEstado, ancho: 15.83, alto: 15, exacto: true },
+      // No están en el Figma del cliente: dan acceso a sus compras (cronograma) y a sus listados.
+      { texto: 'Mis compras', to: '/portal/compras', icono: iconoCompras, ancho: 15, alto: 15 },
+      { texto: 'Mis listados de pago', to: '/portal/listados', icono: iconoListados, ancho: 15, alto: 16.67 },
+    ],
   },
   {
     // No está en el Figma del cliente: se agrega para el cambio de contraseña (fase 9).

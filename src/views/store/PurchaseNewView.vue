@@ -138,6 +138,9 @@ const numCuotas = ref<number | null>(3)
 // Qué modalidades permiten TODOS los productos del carrito.
 const permiteFinMes = computed(() => items.value.every((i) => i.producto.permite_fin_mes !== false))
 const permiteCuotas = computed(() => items.value.every((i) => i.producto.permite_cuotas))
+/** Nombres de los productos que bloquean una modalidad (para decirle a la tienda por qué está apagada). */
+const soloCuotas = computed(() => items.value.filter((i) => i.producto.permite_fin_mes === false).map((i) => i.producto.nombre))
+const soloFinMes = computed(() => items.value.filter((i) => !i.producto.permite_cuotas).map((i) => i.producto.nombre))
 /** Máximo de cuotas: el menor entre el del cliente y el de cada producto (regla del backend). */
 const maxCuotas = computed(() => {
   const topes = [cliente.value?.condicion.max_meses ?? 36, ...items.value.map((i) => i.producto.max_meses ?? 36)]
@@ -359,7 +362,12 @@ async function registrar() {
               <p v-if="cliente" class="text-caption text-on-surface-variant">
                 Tasa pactada del cliente: <strong class="text-primary">{{ formatRate(cliente.condicion.tasa.valor) }} {{ cliente.condicion.tasa.periodo_dias === 360 ? 'anual' : 'mensual' }}</strong>
               </p>
-              <p v-if="items.length && !permiteCuotas" class="text-caption text-on-surface-variant">Algún producto no permite cuotas.</p>
+              <p v-if="soloCuotas.length" class="mt-1 text-caption text-tertiary">
+                No se puede pagar a fin de mes: {{ soloCuotas.join(', ') }} solo se fía en cuotas.
+              </p>
+              <p v-if="soloFinMes.length" class="mt-1 text-caption text-tertiary">
+                No se puede pagar en cuotas: {{ soloFinMes.join(', ') }} solo se fía a fin de mes.
+              </p>
             </div>
             <div class="flex w-full flex-col gap-2 sm:w-96">
               <SegmentedToggle v-model="modalidad" :options="opcionesModalidad" :disabled="!cliente" aria-label="Modalidad de fiado" />

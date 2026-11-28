@@ -125,7 +125,11 @@ const columnas: Columna[] = [
       <span class="text-outline-variant" aria-hidden="true">/</span>
       <span class="font-semibold text-primary" aria-current="page">Listado de pago</span>
     </nav>
-    <h1 class="text-headline font-bold text-on-surface">Listados de Pago</h1>
+    <h1 class="flex items-center gap-2 text-headline font-bold text-on-surface">
+      Listados de Pago
+      <HelpTip campo="Listados de pago" titulo="¿Qué es un listado de pago?"
+        texto="Es el resumen mensual de lo que cada vecino debe pagar. En su fecha de corte se cierran sus compras a fin de mes y las cuotas que vencen en su fecha de pago, con sus intereses (y la mora, si tiene atrasos). Te sirve para saber cuánto cobrarle y hasta qué fecha, y desde aquí registras su pago. El sistema los genera solo cuando pasa cada corte." />
+    </h1>
     <p class="text-body text-on-surface-variant">Liquidación oficial de consumos de cada vecino a su fecha de corte.</p>
 
     <!-- Generar -->

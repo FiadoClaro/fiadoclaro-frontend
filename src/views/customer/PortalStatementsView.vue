@@ -6,6 +6,7 @@ import * as portal from '@/api/portal'
 import { ApiError } from '@/api/http'
 import StatusStamp from '@/components/ui/StatusStamp.vue'
 import MoneyText from '@/components/ui/MoneyText.vue'
+import HelpTip from '@/components/ui/HelpTip.vue'
 import type { EstadoCuentaResumen } from '@/types/api'
 import { formatDate } from '@/utils/format'
 
@@ -30,7 +31,11 @@ onMounted(async () => {
       <span class="text-outline-variant" aria-hidden="true">/</span>
       <span class="font-semibold text-primary" aria-current="page">Mis listados de pago</span>
     </nav>
-    <h1 class="text-headline font-bold text-on-surface">Mis listados de pago</h1>
+    <h1 class="flex items-center gap-2 text-headline font-bold text-on-surface">
+      Mis listados de pago
+      <HelpTip campo="Mis listados de pago" titulo="¿Qué es un listado de pago?"
+        texto="Es el resumen de lo que debes pagar cada mes. En tu fecha de corte la tienda junta tus compras a fin de mes y las cuotas que te tocan, con sus intereses; lo pagas hasta tu fecha de pago. Si pagas tarde, se suman intereses por mora. Te sirve para saber cuánto pagar, hasta cuándo y de dónde sale cada monto: entra a uno para ver el detalle." />
+    </h1>
     <p class="text-body text-on-surface-variant">Cada mes, en tu fecha de corte, la tienda cierra tus compras en un listado que pagas en tu fecha de pago.</p>
 
     <p v-if="cargando" class="mt-6 rounded-card bg-white p-8 text-center text-body text-on-surface-variant shadow-xs">Cargando…</p>

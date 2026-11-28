@@ -124,7 +124,7 @@ const quitarFoto = () => enviarFoto(null, 'Se quitó tu foto de perfil')
         <UserAvatar :nombre="auth.usuario?.nombre" :foto="auth.usuario?.foto_url" tamano="lg" />
         <div class="min-w-0 flex-1">
           <p class="truncate text-title font-semibold">{{ auth.usuario?.nombre }}</p>
-          <p class="text-caption text-on-surface-variant">{{ auth.usuario?.foto_url ? 'Foto tomada de un enlace.' : 'Sin foto: se muestran tus iniciales.' }}</p>
+          
         </div>
         <div class="flex gap-2">
           <button v-if="auth.usuario?.foto_url" type="button" :disabled="guardandoFoto" class="rounded-control bg-surface-high px-4 py-2 text-body font-semibold text-primary hover:bg-surface-highest disabled:opacity-60" @click="quitarFoto">Quitar foto</button>

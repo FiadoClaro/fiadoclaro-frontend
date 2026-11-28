@@ -18,7 +18,6 @@ import iconoListado from '@/assets/icons/nav-listado.svg'
 import iconoMiTienda from '@/assets/icons/nav-mi-tienda.svg'
 import iconoPerfil from '@/assets/icons/nav-mi-perfil.svg'
 import iconoInicio from '@/assets/icons/header-inicio.svg'
-import iconoRegla from '@/assets/icons/footer-regla.svg'
 import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
@@ -75,10 +74,7 @@ const secciones: SeccionMenu[] = [
     </template>
 
     <template #footer-right>
-      <p class="flex items-center gap-1 text-caption text-primary">
-        <img :src="iconoRegla" alt="" width="12.83" height="12.25" />
-        Regla contable: Año de 360 días · Mes de 30 días
-      </p>
+
     </template>
   </AppShell>
 </template>

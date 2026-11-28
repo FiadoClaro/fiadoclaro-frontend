@@ -20,7 +20,6 @@ import iconoTelefono from '@/assets/icons/campo-telefono.svg'
 import iconoCorreo from '@/assets/icons/campo-correo.svg'
 import iconoNota from '@/assets/icons/nota-obligatorios.svg'
 import iconoGuardar from '@/assets/icons/guardar.svg'
-import iconoInfo from '@/assets/icons/ayuda-info.svg'
 
 const auth = useAuthStore()
 const toast = useToastStore()
@@ -130,16 +129,10 @@ function cancelar() {
         </div>
       </div>
 
-      <p class="flex gap-2 rounded-card bg-primary-fixed/40 p-4 text-caption" role="note">
-        <img :src="iconoInfo" alt="" width="15" height="15" class="mt-0.5" />
-        <span>
-          <strong>Usuarios de tus vecinos:</strong> en el portal entran con su DNI y el dominio de tu tienda, por ejemplo
-          08765432@{{ tienda.dominio_portal }}. El dominio se arma con el nombre comercial; si lo cambias, solo los vecinos nuevos usarán el dominio nuevo.
-        </span>
-      </p>
+
 
       <div class="flex flex-col gap-3 rounded-card bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between">
-        <p class="flex items-center gap-1 text-caption text-on-surface-variant"><img class="shrink-0" :src="iconoNota" alt="" width="15" height="13.5" /> <span>Todos los campos con (<span class="text-error">*</span>) son obligatorios. Tus datos personales se editan en Mi perfil.</span></p>
+        <p class="flex items-center gap-1 text-caption text-on-surface-variant"><img class="shrink-0" :src="iconoNota" alt="" width="15" height="13.5" /> </p>
         <div class="flex shrink-0 gap-4">
           <button type="button" :disabled="!meta.dirty" class="rounded-control bg-surface-high px-6 py-2.5 text-body-lg font-semibold text-primary hover:bg-surface-highest disabled:opacity-50" @click="cancelar">Cancelar</button>
           <button type="submit" :disabled="isSubmitting || !meta.dirty" class="flex shrink-0 items-center gap-1 whitespace-nowrap rounded-control bg-primary-container px-6 py-2.5 text-body-lg font-semibold text-white shadow-btn hover:bg-primary disabled:opacity-60">

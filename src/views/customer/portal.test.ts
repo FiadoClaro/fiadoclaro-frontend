@@ -109,7 +109,6 @@ describe('Foto de perfil', () => {
     vi.mocked(iam.actualizarPerfil).mockResolvedValue({ ...auth.usuario, foto_url: 'https://i.imgur.com/lucho.jpg' })
     const { w } = await montar('/tienda/perfil', ProfileView)
 
-    expect(w.text()).toContain('Sin foto')
     await w.findAll('button').find((b) => b.text() === 'Agregar foto')!.trigger('click')
     await flushPromises()
     const input = document.body.querySelector<HTMLInputElement>('input[type="url"]')!

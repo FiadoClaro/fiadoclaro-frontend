@@ -133,7 +133,7 @@ const franjas = Array.from({ length: 12 }, (_, i) => i)
                   <HelpTip
                     campo="Usuario"
                     titulo="Usuario de acceso"
-                    texto="Administradores: el usuario que les dio el sistema (ej. dlucho). Vecinos: su DNI y el dominio de la tienda, ej. 08765432@bodegadonlucho.com."
+                    texto="Vecinos: tu DNI seguido de @ y el dominio de tu tienda, ej. 08765432@bodegadonlucho.com. Administradores: el usuario que les asignó el sistema."
                   />
                 </div>
                 <div class="relative">
@@ -146,7 +146,7 @@ const franjas = Array.from({ length: 12 }, (_, i) => i)
                     autocomplete="username"
                     autocapitalize="none"
                     spellcheck="false"
-                    placeholder="dlucho o 08765432@bodegadonlucho.com"
+                    placeholder="08765432@bodegadonlucho.com"
                     :aria-invalid="!!errors.username"
                     :aria-describedby="errors.username ? 'login-usuario-error' : undefined"
                     :class="errors.username ? 'border-error' : 'border-line'"

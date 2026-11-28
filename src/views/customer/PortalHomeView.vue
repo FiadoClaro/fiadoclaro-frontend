@@ -9,6 +9,7 @@ import { RouterLink } from 'vue-router'
 import * as portal from '@/api/portal'
 import { ApiError } from '@/api/http'
 import StatusStamp from '@/components/ui/StatusStamp.vue'
+import HelpTip from '@/components/ui/HelpTip.vue'
 import type { PortalResumenOut } from '@/types/api'
 import { formatDate, formatMoney, hoyLima } from '@/utils/format'
 import BarraCredito from '@/views/store/customers/BarraCredito.vue'
@@ -42,6 +43,18 @@ const moneda = computed(() => monedaCliente.value)
 const m = (v: string | null | undefined) => formatMoney(v, moneda.value)
 const primerNombre = computed(() => datos.value?.cliente.split(' ')[0] ?? '')
 const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
+
+// Textos de las ayudas "?": explican cada cifra al vecino en palabras simples.
+const AYUDA = {
+  disponible: 'Cuánto más puedes fiar hoy: tu límite aprobado menos lo que ya debes en compras.',
+  saldo: 'Todo lo que debes a la tienda: lo que ya toca pagar (con su mora, si hay) más lo que vence más adelante.',
+  fecha: 'Último día para pagar tu próximo listado sin intereses por atraso. El corte es el día en que la tienda cierra el mes y arma tu listado.',
+  seccionA: 'Compras que pagas de una sola vez en la fecha de pago de su ciclo. El interés se calcula por los días desde la compra hasta esa fecha.',
+  seccionB: 'Compras que acordaste pagar en cuotas mensuales iguales. Cada cuota entra en el listado del mes en que vence.',
+  liquidacion: 'Resumen de lo que te toca pagar hoy: tus listados pendientes y, si pagas tarde, los intereses por atraso calculados al día de hoy.',
+  mora: 'Por cada día de atraso se cobra el interés moratorio (tasa moratoria pactada, sobre el total que debías pagar) y sigue corriendo el interés compensatorio.',
+  total: 'Monto exacto para cancelar hoy tus listados pendientes. El pago se hace completo en la tienda; no se aceptan pagos parciales.',
+}
 </script>
 
 <template>
@@ -69,7 +82,7 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
       <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
         <div class="relative overflow-hidden rounded-card bg-white p-6 shadow-xs">
           <span class="absolute inset-y-0 left-0 w-1.5 bg-primary" aria-hidden="true" />
-          <p class="flex items-center justify-between text-caption font-semibold uppercase tracking-[0.6px] text-on-surface-variant">Crédito disponible <img :src="iconoDisponible" alt="" width="16" height="16" /></p>
+          <p class="flex items-center justify-between text-caption font-semibold uppercase tracking-[0.6px] text-on-surface-variant"><span class="flex items-center gap-1">Crédito disponible <HelpTip campo="Crédito disponible" :texto="AYUDA.disponible" /></span> <img :src="iconoDisponible" alt="" width="16" height="16" /></p>
           <p class="mt-1 text-display font-bold text-primary">{{ m(datos.credito.disponible) }}</p>
           <div class="mt-2">
             <BarraCredito :utilizado="datos.credito.utilizado" :porcentaje="datos.credito.porcentaje_utilizado" :moneda="moneda" />
@@ -78,13 +91,13 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
         </div>
         <div :class="enMora ? 'bg-error-container/50' : 'bg-white'" class="relative overflow-hidden rounded-card p-6 shadow-xs">
           <span :class="enMora ? 'bg-error' : 'bg-outline-variant'" class="absolute inset-y-0 left-0 w-1.5" aria-hidden="true" />
-          <p class="flex items-center justify-between text-caption font-semibold uppercase tracking-[0.6px] text-on-surface-variant">Saldo adeudado total <img :src="iconoSaldo" alt="" width="16" height="15" /></p>
+          <p class="flex items-center justify-between text-caption font-semibold uppercase tracking-[0.6px] text-on-surface-variant"><span class="flex items-center gap-1">Saldo adeudado total <HelpTip campo="Saldo adeudado total" :texto="AYUDA.saldo" /></span> <img :src="iconoSaldo" alt="" width="16" height="15" class="opacity-60 brightness-0" /></p>
           <p class="mt-1 text-display font-bold text-on-surface underline decoration-error/40 decoration-double underline-offset-8">{{ m(datos.saldo_total) }}</p>
           <p class="mt-3 text-caption text-on-surface-variant">Para pagar hoy: <strong>{{ m(datos.total_a_pagar_hoy) }}</strong> · Por vencer: <strong>{{ m(datos.deuda_por_vencer) }}</strong></p>
         </div>
         <div class="relative overflow-hidden rounded-card bg-white p-6 shadow-xs">
           <span class="absolute inset-y-0 left-0 w-1.5 bg-[#ffb95f]" aria-hidden="true" />
-          <p class="flex items-center justify-between text-caption font-semibold uppercase tracking-[0.6px] text-on-surface-variant">Próxima fecha límite <img :src="iconoFecha" alt="" width="16" height="17" /></p>
+          <p class="flex items-center justify-between text-caption font-semibold uppercase tracking-[0.6px] text-on-surface-variant"><span class="flex items-center gap-1">Próxima fecha límite <HelpTip campo="Próxima fecha límite" :texto="AYUDA.fecha" /></span> <img :src="iconoFecha" alt="" width="16" height="17" /></p>
           <p class="mt-2 inline-block rounded-control bg-tertiary-fixed/30 px-3 py-1 text-headline font-bold text-tertiary">{{ formatDate(datos.proxima_fecha_limite) }}</p>
           <p class="mt-2 text-caption text-on-surface-variant">Próximo corte: {{ formatDate(datos.credito.proximo_corte) }}</p>
         </div>
@@ -95,7 +108,7 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
           <!-- Sección A -->
           <section class="overflow-hidden rounded-card bg-white shadow-xs" aria-labelledby="titulo-compras-mes">
             <div class="flex items-center justify-between bg-surface-low p-4">
-              <h2 id="titulo-compras-mes" class="flex items-center gap-1 text-title font-semibold"><img :src="iconoCompras" alt="" width="16" height="18" /> Sección A: Tus compras a fin de mes</h2>
+              <h2 id="titulo-compras-mes" class="flex items-center gap-1 text-title font-semibold"><img :src="iconoCompras" alt="" width="16" height="18" /> Sección A: Tus compras a fin de mes <HelpTip campo="Sección A" :texto="AYUDA.seccionA" /></h2>
               <RouterLink :to="{ name: 'portal-compras' }" class="text-caption font-semibold text-primary hover:underline">Ver todas</RouterLink>
             </div>
             <div class="relative overflow-x-auto p-4">
@@ -130,7 +143,7 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
           <!-- Sección B -->
           <section class="overflow-hidden rounded-card bg-white shadow-xs" aria-labelledby="titulo-cuotas">
             <div class="flex items-center gap-1 bg-surface-low p-4">
-              <h2 id="titulo-cuotas" class="flex items-center gap-1 text-title font-semibold"><img :src="iconoCuotas" alt="" width="16" height="16" /> Sección B: Cronograma de compras en cuotas</h2>
+              <h2 id="titulo-cuotas" class="flex items-center gap-1 text-title font-semibold"><img :src="iconoCuotas" alt="" width="16" height="16" /> Sección B: Cronograma de compras en cuotas <HelpTip campo="Sección B" :texto="AYUDA.seccionB" /></h2>
             </div>
             <div class="flex flex-col gap-4 p-4">
               <p v-if="!datos.compras_en_cuotas.length" class="py-4 text-center text-caption text-on-surface-variant">No tienes compras en cuotas pendientes.</p>
@@ -167,7 +180,7 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
         <aside class="flex flex-col gap-6 lg:col-span-5">
           <section class="overflow-hidden rounded-t-card bg-white shadow-btn" aria-labelledby="titulo-liquidacion">
             <div class="flex items-center justify-between gap-2 bg-primary p-4">
-              <h2 id="titulo-liquidacion" class="flex items-center gap-1 text-title font-bold text-white"><img :src="iconoRecibo" alt="" width="18" height="20" class="brightness-0 invert" /> Liquidación y Recibo</h2>
+              <h2 id="titulo-liquidacion" class="flex items-center gap-1 text-title font-bold text-white"><img :src="iconoRecibo" alt="" width="18" height="20" class="brightness-0 invert" /> Liquidación y Recibo <HelpTip campo="Liquidación y Recibo" :texto="AYUDA.liquidacion" /></h2>
             </div>
             <div class="flex flex-col gap-4 p-6">
               <div class="flex items-start justify-between gap-2 rounded-control bg-surface-low p-2">
@@ -188,7 +201,7 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
                 <p class="self-start rounded-stamp bg-primary-container px-2.5 py-0.5 text-micro font-semibold uppercase text-primary-inverse">Corte {{ formatDate(l.fecha_corte) }}</p>
                 <div class="flex justify-between gap-2"><span class="text-on-surface-variant">Compras e intereses del listado</span><span class="font-semibold">{{ m(l.total_a_pagar) }}</span></div>
                 <div v-if="l.dias_mora" class="flex items-center justify-between gap-2 rounded-control bg-error-container/50 p-2 font-bold text-error">
-                  <span class="text-caption">Intereses por mora ({{ l.dias_mora }} días de atraso)</span><span>{{ m(l.interes_moratorio) }}</span>
+                  <span class="flex items-center gap-1 text-caption">Intereses por mora ({{ l.dias_mora }} días de atraso) <HelpTip campo="Intereses por mora" :texto="AYUDA.mora" /></span><span>{{ m(l.interes_moratorio) }}</span>
                 </div>
                 <div v-if="l.dias_mora" class="flex justify-between gap-2"><span class="text-on-surface-variant">Compensatorio por atraso</span><span class="font-semibold">{{ m(l.interes_compensatorio_mora) }}</span></div>
                 <div class="flex justify-between gap-2"><span class="font-semibold">Total de este listado hoy</span><span class="font-bold text-primary">{{ m(l.total_exigible) }}</span></div>
@@ -198,7 +211,7 @@ const enMora = computed(() => datos.value?.estado_pago === 'EN_MORA')
 
               <div class="flex items-end justify-between gap-3 rounded-card bg-surface-container p-4">
                 <div>
-                  <p class="text-label font-bold uppercase text-on-surface-variant">Total a cancelar hoy</p>
+                  <p class="flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant">Total a cancelar hoy <HelpTip campo="Total a cancelar hoy" :texto="AYUDA.total" /></p>
                   <p class="text-caption text-on-surface-variant">Cierre contable al {{ formatDate(hoyLima()) }}</p>
                 </div>
                 <p class="text-display font-bold text-primary">{{ m(datos.total_a_pagar_hoy) }}</p>

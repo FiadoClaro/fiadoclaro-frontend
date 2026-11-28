@@ -109,9 +109,9 @@ const routes: RouteRecordRaw[] = [
     children: [
       { path: '', name: 'portal', component: () => import('@/views/customer/PortalHomeView.vue'), meta: { titulo: 'Mi estado de cuenta' } },
       { path: 'compras', name: 'portal-compras', component: () => import('@/views/customer/PortalPurchasesView.vue'), meta: { titulo: 'Mis compras' } },
-      { path: 'compras/:id(\d+)', name: 'portal-compra', component: () => import('@/views/customer/PortalPurchaseView.vue'), meta: { titulo: 'Cronograma de Pagos' } },
+      { path: 'compras/:id(\\d+)', name: 'portal-compra', component: () => import('@/views/customer/PortalPurchaseView.vue'), meta: { titulo: 'Cronograma de Pagos' } },
       { path: 'listados', name: 'portal-listados', component: () => import('@/views/customer/PortalStatementsView.vue'), meta: { titulo: 'Mis listados de pago' } },
-      { path: 'listados/:id(\d+)', name: 'portal-listado', component: () => import('@/views/customer/PortalStatementView.vue'), meta: { titulo: 'Listado de pago' } },
+      { path: 'listados/:id(\\d+)', name: 'portal-listado', component: () => import('@/views/customer/PortalStatementView.vue'), meta: { titulo: 'Listado de pago' } },
       { path: 'perfil', name: 'portal-perfil', component: () => import('@/views/account/ProfileView.vue'), meta: { titulo: 'Mi perfil' } },
       { path: 'perfil/contrasena', name: 'portal-contrasena', component: () => import('@/views/account/ChangePasswordView.vue'), meta: { titulo: 'Cambiar contraseña' } },
     ],

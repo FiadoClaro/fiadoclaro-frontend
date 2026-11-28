@@ -9,6 +9,7 @@
 import { computed } from 'vue'
 import type { SimulacionOut } from '@/types/api'
 import StatusStamp from '@/components/ui/StatusStamp.vue'
+import HelpTip from '@/components/ui/HelpTip.vue'
 import { formatDate, formatMoney, formatRate } from '@/utils/format'
 import iconoPersona from '@/assets/icons/campo-persona.svg'
 import iconoCuota from '@/assets/icons/regla-calendario.svg'
@@ -29,6 +30,66 @@ const m = (v: string | null | undefined) => formatMoney(v, props.compra.moneda)
 const enCuotas = computed(() => props.compra.modalidad === 'CUOTAS')
 const periodo = computed(() => (props.compra.tasa.periodo_dias === 360 ? 'anual' : 'mensual'))
 const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pago único a fin de mes'))
+
+// Textos de las ayudas "?" (explican cada cifra sin llenar la pantalla de notas).
+const ayudaTabla = computed(() =>
+  enCuotas.value
+    ? `Método francés vencido ordinario: todas las cuotas son iguales; cada una paga primero el interés del mes y el resto amortiza el capital. El total de intereses incluye el de los ${props.compra.dias_gracia} días de gracia, que se suma (capitaliza) al saldo inicial de la primera cuota. La última cuota ajusta los céntimos del redondeo.`
+    : 'Pago único: en la fecha de pago se cancela la compra más el interés compensatorio de los días transcurridos desde la compra.',
+)
+const ayudaCuota = computed(() =>
+  enCuotas.value ? 'Monto que se paga cada mes. Es igual en todas las cuotas (salvo céntimos en la última).' : 'Monto único a pagar en la fecha de pago: la compra más su interés.',
+)
+const ayudaIntereses = 'Suma del interés compensatorio de toda la compra, calculado con la tasa pactada del cliente (TEM = tasa efectiva mensual).'
+const ayudaTotal = 'Todo lo que se pagará al final: el capital de la compra más los intereses.'
+/** Datos de la compra: una fila por dato, con su valor a la derecha y el detalle en el "?". */
+const filasDatos = computed(() => {
+  const c = props.compra
+  const tipo = c.tasa.tipo === 'NOMINAL' ? 'nominal' : 'efectiva'
+  const filas = [
+    {
+      etiqueta: 'Monto de la compra',
+      valor: m(c.monto_total),
+      ayuda: 'Capital inicial: lo que costaron los productos fiados, sin intereses.',
+      destacado: false,
+    },
+    {
+      etiqueta: 'Tasa pactada',
+      valor: `${formatRate(c.tasa.valor)} ${tipo} ${periodo.value}`,
+      ayuda: `Tasa de interés compensatorio acordada con el cliente, guardada al registrar la compra. Equivale a TEM ${formatRate(c.tasa.tem_pct, 4)} y TEA ${formatRate(c.tasa.tea_pct, 4)}.`,
+      destacado: true,
+    },
+    {
+      etiqueta: 'Plazo',
+      valor: enCuotas.value ? `${c.num_cuotas} ${c.num_cuotas === 1 ? 'cuota' : 'cuotas'}` : 'Pago a fin de mes',
+      ayuda: enCuotas.value
+        ? `La compra entró en el corte del ${formatDate(c.fecha_corte)}; la primera cuota vence el ${formatDate(c.fecha_pago)} y las demás cada mes.`
+        : `La compra entró en el corte del ${formatDate(c.fecha_corte)} y se paga completa el ${formatDate(c.fecha_pago)}.`,
+      destacado: false,
+    },
+    {
+      etiqueta: 'Fecha de pago',
+      valor: formatDate(c.fecha_pago),
+      ayuda: enCuotas.value ? 'Vencimiento de la primera cuota.' : 'Día en que vence el pago de esta compra.',
+      destacado: false,
+    },
+    {
+      etiqueta: 'Días de gracia',
+      valor: `${c.dias_gracia} ${c.dias_gracia === 1 ? 'día' : 'días'}`,
+      ayuda: `Días desde la compra (${formatDate(c.fecha_hora)}) hasta la fecha de pago (${formatDate(c.fecha_pago)}). En ese tiempo corre interés compensatorio${enCuotas.value ? ', que se suma al capital antes de calcular las cuotas' : ''}.`,
+      destacado: true,
+    },
+  ]
+  if (enCuotas.value)
+    filas.push({
+      etiqueta: 'Saldo base',
+      valor: m(c.monto_capitalizado),
+      ayuda: `Capital luego de capitalizar: el monto de la compra (${m(c.monto_total)}) más el interés de los días de gracia. Sobre este saldo se calculan las cuotas.`,
+      destacado: true,
+    })
+  return filas
+})
+const ayudaTcea ='Tasa de costo efectivo anual: cuánto cuesta en total el fiado expresado como tasa anual, incluyendo intereses y días de gracia. Sirve para comparar el costo entre distintos créditos.'
 </script>
 
 <template>
@@ -50,35 +111,13 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
             <StatusStamp v-if="estadoPago" :estado="estadoPago" />
           </div>
 
-          <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 rounded-control bg-surface-low p-3">
-            <div>
-              <dt class="text-caption font-semibold text-on-surface-variant">Monto de la compra (capital inicial)</dt>
-              <dd class="text-body-lg font-bold">{{ m(compra.monto_total) }}</dd>
-            </div>
-            <div>
-              <dt class="text-caption font-semibold text-on-surface-variant">Tasa pactada del cliente</dt>
-              <dd class="text-body-lg font-bold text-primary">
-                {{ formatRate(compra.tasa.valor) }}
-                <span class="text-caption font-normal text-on-surface-variant">{{ compra.tasa.tipo === 'NOMINAL' ? 'nominal' : 'efectiva' }} {{ periodo }}</span>
-              </dd>
-              <dd class="text-caption font-semibold text-primary">TEM {{ formatRate(compra.tasa.tem_pct, 4) }} · TEA {{ formatRate(compra.tasa.tea_pct, 4) }}</dd>
-            </div>
-            <div>
-              <dt class="text-caption font-semibold text-on-surface-variant">Plazo acordado</dt>
-              <dd class="text-body font-bold">{{ enCuotas ? `${compra.num_cuotas} ${compra.num_cuotas === 1 ? 'cuota' : 'cuotas'}` : 'Pago a fin de mes' }}</dd>
-              <dd class="text-caption text-on-surface-variant">Corte {{ formatDate(compra.fecha_corte) }} · Pago {{ formatDate(compra.fecha_pago) }}</dd>
-            </div>
-            <div>
-              <dt class="text-caption font-semibold text-on-surface-variant">Cómputo período de gracia</dt>
-              <dd class="text-body font-bold text-primary">Días de gracia: {{ compra.dias_gracia }}</dd>
-              <dd class="text-caption text-on-surface-variant">Compra {{ formatDate(compra.fecha_hora) }} a la fecha de pago {{ formatDate(compra.fecha_pago) }}</dd>
-            </div>
-            <div v-if="enCuotas" class="col-span-2 flex items-center justify-between gap-2 rounded-stamp border border-surface-highest bg-white px-3 py-2">
-              <div>
-                <p class="text-caption font-semibold text-on-surface">Capital luego de capitalizar (saldo base)</p>
-                <p class="text-caption text-on-surface-variant">Capital inicial {{ m(compra.monto_total) }} + interés compensatorio de los días de gracia</p>
-              </div>
-              <p class="whitespace-nowrap text-body-lg font-bold text-primary">{{ m(compra.monto_capitalizado) }}</p>
+          <!-- Lista simple "dato → valor"; el detalle (TEM/TEA, corte, fechas de la gracia) va en cada "?" -->
+          <dl class="mt-4 divide-y divide-surface-highest rounded-control bg-surface-low px-3">
+            <div v-for="f in filasDatos" :key="f.etiqueta" class="flex items-center justify-between gap-3 py-2.5">
+              <dt class="flex shrink-0 items-center gap-1 whitespace-nowrap text-caption font-semibold text-on-surface-variant">
+                {{ f.etiqueta }} <HelpTip :campo="f.etiqueta" :texto="f.ayuda" />
+              </dt>
+              <dd class="text-right text-body font-bold tabular-nums" :class="f.destacado ? 'text-primary' : 'text-on-surface'">{{ f.valor }}</dd>
             </div>
           </dl>
         </div>
@@ -87,25 +126,25 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-7">
         <div class="rounded-card bg-white p-4 shadow-xs">
           <span class="flex size-8 items-center justify-center rounded-control bg-surface-container"><img :src="iconoCuota" alt="" width="11.25" height="12.5" /></span>
-          <p class="mt-3 text-label font-bold uppercase text-on-surface-variant">{{ tituloCuota }}</p>
+          <p class="mt-3 flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant">{{ tituloCuota }} <HelpTip :campo="tituloCuota" :texto="ayudaCuota" /></p>
           <p class="text-display font-bold text-primary">{{ m(compra.valor_cuota) }}</p>
           <p class="text-caption text-on-surface-variant">{{ enCuotas ? 'Puntual cada mes' : `Vence el ${formatDate(compra.fecha_pago)}` }}</p>
         </div>
         <div class="rounded-card bg-white p-4 shadow-xs">
           <span class="flex size-8 items-center justify-center rounded-control bg-surface-container"><img :src="iconoInteres" alt="" width="12" height="16.5" /></span>
-          <p class="mt-3 text-label font-bold uppercase text-on-surface-variant">Total intereses</p>
+          <p class="mt-3 flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant">Total intereses <HelpTip campo="Total intereses" :texto="ayudaIntereses" /></p>
           <p class="text-display font-bold text-primary">{{ m(compra.interes_total) }}</p>
           <p class="text-caption text-on-surface-variant">TEM {{ formatRate(compra.tasa.tem_pct) }}</p>
         </div>
         <div class="rounded-card bg-white p-4 shadow-xs">
           <span class="flex size-8 items-center justify-center rounded-control bg-surface-container"><img :src="iconoTotal" alt="" width="15" height="15" /></span>
-          <p class="mt-3 text-label font-bold uppercase text-on-surface-variant">Total a pagar</p>
+          <p class="mt-3 flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant">Total a pagar <HelpTip campo="Total a pagar" :texto="ayudaTotal" /></p>
           <p class="text-display font-bold text-on-surface">{{ m(compra.total_a_pagar) }}</p>
           <p class="text-caption text-on-surface-variant">Capital + interés</p>
         </div>
         <div class="flex items-center justify-between gap-2 rounded-card bg-primary p-4 text-white shadow-xs sm:col-span-3">
           <div>
-            <p class="text-label font-bold uppercase text-primary-fixed-dim">TCEA · Tasa de costo efectivo anual</p>
+            <p class="flex items-center gap-1 text-label font-bold uppercase text-primary-fixed-dim">TCEA · Tasa de costo efectivo anual <HelpTip campo="TCEA" :texto="ayudaTcea" /></p>
             <p class="text-caption text-primary-fixed">Costo total del fiado en un año comercial de 360 días</p>
           </div>
           <p class="text-headline font-bold">{{ compra.tcea_pct ? formatRate(compra.tcea_pct, 4) : '—' }}</p>
@@ -117,6 +156,7 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
     <section class="relative overflow-hidden rounded-card bg-surface-container shadow-xs" aria-labelledby="titulo-amortizacion">
       <h2 id="titulo-amortizacion" class="flex items-center gap-2 px-6 py-4 text-body-lg font-semibold text-on-surface">
         <img :src="iconoTabla" alt="" width="16" height="16" /> Tabla Contable de Amortización
+        <HelpTip campo="Tabla de amortización" :texto="ayudaTabla" />
       </h2>
       <div class="relative overflow-x-auto bg-white">
         <table class="w-full min-w-[760px] border-collapse text-body">
@@ -161,10 +201,6 @@ const tituloCuota = computed(() => (enCuotas.value ? 'Cuota mensual fija' : 'Pag
           </tfoot>
         </table>
       </div>
-      <p v-if="enCuotas" class="bg-white px-10 pb-4 pt-1 text-caption text-on-surface-variant">
-        Método francés vencido ordinario. El total de intereses incluye el de los {{ compra.dias_gracia }} días de gracia, que se capitaliza en el saldo inicial
-        de la primera cuota; la última cuota ajusta el redondeo.
-      </p>
     </section>
   </div>
 </template>

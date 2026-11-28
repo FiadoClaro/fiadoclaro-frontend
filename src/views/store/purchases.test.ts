@@ -185,7 +185,8 @@ describe('Cronograma de pagos', () => {
     expect(total).toContain('S/ 2.24') // interés total (incluye gracia)
     expect(total).toContain('S/ 24.98') // amortización = monto capitalizado
     expect(total).toContain('S/ 26.74') // total a pagar
-    expect(w.text()).toContain('Días de gracia: 17')
+    expect(w.text()).toContain('Días de gracia')
+    expect(w.text()).toContain('17 días')
     expect(w.text()).toContain('50.8294 %') // TCEA
   })
 })

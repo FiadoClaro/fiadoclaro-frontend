@@ -10,6 +10,7 @@
 import { computed } from 'vue'
 import type { EstadoCuentaOut } from '@/types/api'
 import StatusStamp from '@/components/ui/StatusStamp.vue'
+import HelpTip from '@/components/ui/HelpTip.vue'
 import { formatDate, formatMoney } from '@/utils/format'
 import iconoBoleta from '@/assets/icons/resumen-apertura.svg'
 import iconoDetalle from '@/assets/icons/reglas-libro.svg'
@@ -24,6 +25,14 @@ const compras = computed(() => props.listado.items.filter((i) => i.tipo === 'COM
 const itemsMora = computed(() => props.listado.items.filter((i) => i.tipo === 'INTERES_MORA' || i.tipo === 'INTERES_COMP_MORA'))
 const pendiente = computed(() => props.listado.estado === 'PENDIENTE')
 const enMora = computed(() => pendiente.value && props.listado.dias_mora > 0)
+// Textos de las ayudas "?".
+const ayudaCorte = 'Día en que se cierra el ciclo: se juntan en este listado las compras a fin de mes y las cuotas que vencen en su fecha de pago.'
+const ayudaVencimiento = 'Último día para pagar el listado sin mora. Desde el día siguiente se cobran intereses por cada día de atraso.'
+const ayudaCompras =
+  'Cada fila es una compra a fin de mes o una cuota. "Días a liquidar" son los días desde la compra hasta la fecha de pago; el interés se acumula día a día con la tasa pactada del cliente.'
+const ayudaMora =
+  'Si el listado no se paga hasta la fecha de vencimiento, por cada día de atraso se cobra el interés moratorio (tasa moratoria pactada, sobre el total que debió pagarse) y sigue corriendo el interés compensatorio. Se recalcula a la fecha de hoy.'
+const ayudaTotal = 'Monto que debe pagarse completo, de una sola vez: no se aceptan pagos parciales. Si hay mora, incluye los intereses hasta hoy.'
 const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO' : props.listado.vencido ? 'VENCIDO' : 'PENDIENTE'))
 </script>
 
@@ -45,12 +54,12 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
         </div>
         <div class="mt-4 grid grid-cols-1 gap-4 bg-surface-low px-10 py-4 sm:grid-cols-2">
           <div>
-            <p class="text-label font-bold uppercase text-on-surface-variant">Fecha de corte</p>
+            <p class="flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant">Fecha de corte <HelpTip campo="Fecha de corte" :texto="ayudaCorte" /></p>
             <p class="flex items-center gap-1 text-title font-bold"><img :src="iconoCorte" alt="" width="15" height="15" /> {{ formatDate(listado.fecha_corte) }}</p>
             <p class="text-caption text-on-surface-variant">Emisión regular de liquidación</p>
           </div>
           <div class="rounded-control bg-white p-3">
-            <p class="flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant"><img :src="iconoPago" alt="" width="13" height="13" /> Fecha de vencimiento</p>
+            <p class="flex items-center gap-1 text-label font-bold uppercase text-on-surface-variant"><img :src="iconoPago" alt="" width="13" height="13" /> Fecha de vencimiento <HelpTip campo="Fecha de vencimiento" :texto="ayudaVencimiento" /></p>
             <p class="text-title font-bold">{{ formatDate(listado.fecha_pago) }}</p>
             <p class="text-caption text-on-surface-variant">{{ enMora ? `${listado.dias_mora} días de atraso al ${formatDate(listado.fecha_consulta)}` : 'Sin mora en fecha regular de corte' }}</p>
           </div>
@@ -63,7 +72,7 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
           <div class="flex items-center gap-2">
             <span class="flex size-8 items-center justify-center rounded-control bg-primary/10"><img :src="iconoDetalle" alt="" width="18" height="13" /></span>
             <div>
-              <h2 id="titulo-compras-listado" class="text-body-lg font-semibold text-on-surface">Detalle de Compras y Consumos del Mes</h2>
+              <h2 id="titulo-compras-listado" class="flex items-center gap-1 text-body-lg font-semibold text-on-surface">Detalle de Compras y Consumos del Mes <HelpTip campo="Detalle de compras" :texto="ayudaCompras" /></h2>
               <p class="text-caption text-on-surface-variant">Ordenadas cronológicamente con devengamiento diario</p>
             </div>
           </div>
@@ -113,7 +122,7 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
           <div class="flex items-start gap-3">
             <span class="flex size-9 shrink-0 items-center justify-center rounded-control bg-error"><img :src="iconoAlerta" alt="" width="14" height="12" class="brightness-0 invert" /></span>
             <div>
-              <span class="rounded-stamp bg-error px-2 py-0.5 text-label font-bold uppercase text-white">Intereses por mora</span>
+              <span class="inline-flex items-center gap-1"><span class="rounded-stamp bg-error px-2 py-0.5 text-label font-bold uppercase text-white">Intereses por mora</span> <HelpTip campo="Intereses por mora" :texto="ayudaMora" /></span>
               <h2 id="titulo-mora" class="mt-1 text-body-lg font-bold text-error">
                 Recálculo al {{ formatDate(listado.fecha_consulta) }} por pago tardío: mora {{ m(listado.interes_moratorio) }} + compensatorio {{ m(listado.interes_compensatorio_mora) }}
               </h2>
@@ -158,7 +167,7 @@ const estadoSello = computed(() => (props.listado.estado === 'PAGADO' ? 'PAGADO'
           </template>
         </dl>
         <div class="mt-4 border-t-4 border-double border-surface-highest pt-4 text-center">
-          <p class="text-label font-bold uppercase text-on-surface-variant">{{ pendiente ? 'Total a cancelar' : 'Total del listado (pagado)' }}</p>
+          <p class="flex items-center justify-center gap-1 text-label font-bold uppercase text-on-surface-variant">{{ pendiente ? 'Total a cancelar' : 'Total del listado (pagado)' }} <HelpTip campo="Total a cancelar" :texto="ayudaTotal" /></p>
           <p class="text-display font-bold text-primary underline decoration-2 underline-offset-8">{{ m(pendiente ? listado.total_exigible : listado.total_a_pagar) }}</p>
         </div>
         <span class="pointer-events-none absolute inset-x-0 -bottom-2 h-4" style="background: radial-gradient(circle at 8px 16px, transparent 7px, white 7.5px) repeat-x; background-size: 16px 16px" aria-hidden="true" />
